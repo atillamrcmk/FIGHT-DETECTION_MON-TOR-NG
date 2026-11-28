@@ -20,6 +20,7 @@ Bu repo, cezaevi ortamı için **erken uyarı** amaçlı, modüler bir video ana
 - Alarm + JSON event log + olay klibi kaydı (pre/post buffer, cooldown)
 - OpenCV UI overlay + panel
 - Debug mode: risk bileşenlerini açıklar
+- Kayıtlı video incelemesi: `python -m app.incident_analysis` (canlı hat çalışmadan da açılır)
 
 ## Kurulum
 

@@ -1,0 +1,10 @@
+{
+  "model": "mobilenet_v3_large_16",
+  "weights": "MobileNet_V3_Large_Weights.IMAGENET1K_V1",
+  "frames": 16,
+  "videos": 280,
+  "weight_sha256": "8738ca797c879b547d18bbd15da5736ff2557b2036a9af72225393ca61759a04",
+  "peak_vram_bytes": 139402752,
+  "seconds": 1570.9857101999987,
+  "test_used": false
+}

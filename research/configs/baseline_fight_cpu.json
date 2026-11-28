@@ -1,0 +1,36 @@
+{
+  "experiment_name": "baseline-fight-cpu",
+  "model_name": "yolov8n-pose.pt",
+  "model_path": "project/yolov8n-pose.pt",
+  "device": "cpu",
+  "input_resolution": 640,
+  "pipeline_resize": [1280, 720],
+  "confidence_threshold": 0.25,
+  "iou_threshold": 0.45,
+  "frame_stride": 1,
+  "seed": 42,
+  "deterministic": true,
+  "warmup_frames": 10,
+  "repeats": 1,
+  "video_path": "",
+  "mode": "FIGHT",
+  "risk_thresholds": {
+    "warning": 40.0,
+    "alarm": 70.0
+  },
+  "fight_weights": {
+    "movement": 1.0,
+    "agitation": 1.2,
+    "interaction": 1.0,
+    "clustering": 0.8,
+    "scene_motion": 0.6,
+    "bonus_fast_close_and_agitated": 12.0,
+    "fight_model": 1.6
+  },
+  "tracking": {
+    "max_distance_px": 80.0,
+    "max_age_frames": 30,
+    "min_hits": 2
+  },
+  "notes": "Canlı AppConfig varsayılanları. Eşikler değiştirilmedi. video_path koşu anında verilir."
+}

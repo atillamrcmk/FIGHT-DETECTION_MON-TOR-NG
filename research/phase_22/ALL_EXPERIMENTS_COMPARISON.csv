@@ -1,0 +1,27 @@
+experiment_id,model,protocol,balanced_accuracy,f1,mcc,role
+EXP-001,live alarm rule,validation video group-aware,0.646,0.622,0.283,development reference
+EXP-001,live alarm rule,locked test 70 videos 35 groups,0.595109,0.641975,0.180579,locked test
+FINAL-TEST,train majority class,locked test,0.500,0.793103,,locked test always violent
+EXP-003,frozen hist gradient boosting,train GroupKFold mean,0.726580,,,development
+EXP-003,frozen hist gradient boosting,validation once,0.798913,0.857143,0.592220,development
+EXP-003,frozen hist gradient boosting,locked test,0.746377,0.826087,0.492754,locked test not used for tuning
+EXP-007,regularized hist gradient boosting,train GroupKFold of selected params,0.780495,,,selection
+EXP-007,regularized hist gradient boosting,nested outer mean,0.762294,,,selection procedure
+EXP-007,regularized hist gradient boosting,validation once,0.786232,0.809524,0.545464,not adopted
+EXP-SPLIT,frozen hyperparameters,train video StratifiedKFold mean,0.733757,,,groups are split
+EXP-009,EfficientNet-B0 mean pool 4 frames,train GroupKFold,0.852404,,,development
+EXP-009,EfficientNet-B0 mean pool 4 frames,validation once,0.800725,0.886598,0.641980,development
+EXP-009,EfficientNet-B0 mean pool 8 frames,train GroupKFold,0.864904,,,best pool head by this metric
+EXP-009,EfficientNet-B0 mean pool 8 frames,validation once,0.832428,0.907216,0.709659,not locked-test
+EXP-009,EfficientNet-B0 mean pool 16 frames,train GroupKFold,0.854808,,,development
+EXP-009,EfficientNet-B0 mean pool 16 frames,validation once,0.842391,0.905263,0.709299,not locked-test
+EXP-010,GRU 16 frames,train GroupKFold last epoch,0.836676,,,development
+EXP-010,GRU 16 frames,validation once,0.759058,,,development
+EXP-010,temporal attention 16 frames,train GroupKFold last epoch,0.829808,,,development
+EXP-010,temporal attention 16 frames,validation once,0.779891,,,development
+EXP-010,transformer 16 frames 7222017 parameters,train GroupKFold last epoch,0.871772,,,selected by train metric
+EXP-010,transformer 16 frames 7222017 parameters,validation once,0.729167,0.876190,0.597783,not adopted
+EXP-012,calibrated equal average,train out-of-fold,0.887379,,,selected by train metric
+EXP-012,calibrated equal average,validation once,0.832428,0.907216,0.709659,same validation decisions as RGB only
+EXP-012,equal average,validation once,0.905797,0.947368,0.840651,not selected
+EXP-011,C3D and ConvLSTM,,,,not run

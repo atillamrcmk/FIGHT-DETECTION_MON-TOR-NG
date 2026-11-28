@@ -1,0 +1,228 @@
+{
+  "group_counts": {
+    "train": 105,
+    "validation": 35,
+    "test": 35
+  },
+  "video_counts": {
+    "train": 210,
+    "validation": 70,
+    "test": 70
+  },
+  "overlaps": {
+    "train_validation": [],
+    "train_test": [],
+    "validation_test": []
+  },
+  "split_mismatches": [],
+  "multi_label_groups": [],
+  "incomplete_camera_pairs": [],
+  "cache_count": 280,
+  "cache_test_overlap": [],
+  "frame_metrics_test_overlap": [],
+  "prediction_files_cover_only_train_val": true,
+  "group_kfold_shared_groups": [],
+  "model_params": {
+    "categorical_features": "from_dtype",
+    "class_weight": "balanced",
+    "early_stopping": "auto",
+    "interaction_cst": null,
+    "l2_regularization": 0.0,
+    "learning_rate": 0.08,
+    "loss": "log_loss",
+    "max_bins": 255,
+    "max_depth": null,
+    "max_features": 1.0,
+    "max_iter": 150,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 20,
+    "monotonic_cst": null,
+    "n_iter_no_change": 10,
+    "random_state": 42,
+    "scoring": "loss",
+    "tol": 1e-07,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "feature_names": [
+    "movement_score_max",
+    "movement_score_mean",
+    "pose_agitation_score_max",
+    "pose_agitation_score_mean",
+    "interaction_score_max",
+    "interaction_score_mean",
+    "clustering_score_max",
+    "clustering_score_mean",
+    "scene_motion_score_max",
+    "scene_motion_score_mean",
+    "fight_model_score_max",
+    "fight_model_score_mean",
+    "pose_quality_mean",
+    "person_count_mean",
+    "frames"
+  ],
+  "feature_count": 15,
+  "train_examples": 210,
+  "validation_examples": 70,
+  "model_sha256": "e2396b3a2041e5c500c9f33a86ae1ab417bc0382287ca50de97ce12138ae5796",
+  "model_bytes": 179568,
+  "validation_predict_seconds": 0.004851599998801248,
+  "permutation_importance": {
+    "train": [
+      {
+        "feature": "movement_score_max",
+        "mean_balanced_accuracy_drop": 0.027033011272141673,
+        "std": 0.006859795885317446
+      },
+      {
+        "feature": "movement_score_mean",
+        "mean_balanced_accuracy_drop": 0.02590579710144927,
+        "std": 0.009636452667900822
+      },
+      {
+        "feature": "pose_agitation_score_max",
+        "mean_balanced_accuracy_drop": 0.00024154589371980784,
+        "std": 0.0009037819774816324
+      },
+      {
+        "feature": "pose_agitation_score_mean",
+        "mean_balanced_accuracy_drop": 0.03466183574879224,
+        "std": 0.008538299992707164
+      },
+      {
+        "feature": "interaction_score_max",
+        "mean_balanced_accuracy_drop": 0.0,
+        "std": 0.0
+      },
+      {
+        "feature": "interaction_score_mean",
+        "mean_balanced_accuracy_drop": 0.0,
+        "std": 0.0
+      },
+      {
+        "feature": "clustering_score_max",
+        "mean_balanced_accuracy_drop": 0.0,
+        "std": 0.0
+      },
+      {
+        "feature": "clustering_score_mean",
+        "mean_balanced_accuracy_drop": 0.18481280193236715,
+        "std": 0.020424015550131545
+      },
+      {
+        "feature": "scene_motion_score_max",
+        "mean_balanced_accuracy_drop": 0.0016908212560386548,
+        "std": 0.002240004467511049
+      },
+      {
+        "feature": "scene_motion_score_mean",
+        "mean_balanced_accuracy_drop": 0.009390096618357524,
+        "std": 0.004321853617513916
+      },
+      {
+        "feature": "fight_model_score_max",
+        "mean_balanced_accuracy_drop": 0.0,
+        "std": 0.0
+      },
+      {
+        "feature": "fight_model_score_mean",
+        "mean_balanced_accuracy_drop": 0.0,
+        "std": 0.0
+      },
+      {
+        "feature": "pose_quality_mean",
+        "mean_balanced_accuracy_drop": 0.008454106280193274,
+        "std": 0.0037807912663040096
+      },
+      {
+        "feature": "person_count_mean",
+        "mean_balanced_accuracy_drop": 0.17531199677938805,
+        "std": 0.022120124252753965
+      },
+      {
+        "feature": "frames",
+        "mean_balanced_accuracy_drop": 0.017240338164251235,
+        "std": 0.007120463189741879
+      }
+    ],
+    "validation": [
+      {
+        "feature": "movement_score_max",
+        "mean_balanced_accuracy_drop": 0.029921497584541067,
+        "std": 0.023892543700579864
+      },
+      {
+        "feature": "movement_score_mean",
+        "mean_balanced_accuracy_drop": 0.08121980676328502,
+        "std": 0.030921471427986215
+      },
+      {
+        "feature": "pose_agitation_score_max",
+        "mean_balanced_accuracy_drop": 0.013043478260869556,
+        "std": 0.015846013560757027
+      },
+      {
+        "feature": "pose_agitation_score_mean",
+        "mean_balanced_accuracy_drop": 0.018357487922705293,
+        "std": 0.02364221051317065
+      },
+      {
+        "feature": "interaction_score_max",
+        "mean_balanced_accuracy_drop": 0.011231884057970983,
+        "std": 0.009086910292742344
+      },
+      {
+        "feature": "interaction_score_mean",
+        "mean_balanced_accuracy_drop": 0.004589371980676323,
+        "std": 0.01069437454457145
+      },
+      {
+        "feature": "clustering_score_max",
+        "mean_balanced_accuracy_drop": 0.0,
+        "std": 0.0
+      },
+      {
+        "feature": "clustering_score_mean",
+        "mean_balanced_accuracy_drop": 0.06926328502415456,
+        "std": 0.040458982262574945
+      },
+      {
+        "feature": "scene_motion_score_max",
+        "mean_balanced_accuracy_drop": -0.006642512077294704,
+        "std": 0.01378743665133063
+      },
+      {
+        "feature": "scene_motion_score_mean",
+        "mean_balanced_accuracy_drop": 0.02506038647342994,
+        "std": 0.025978468613924437
+      },
+      {
+        "feature": "fight_model_score_max",
+        "mean_balanced_accuracy_drop": 0.0,
+        "std": 0.0
+      },
+      {
+        "feature": "fight_model_score_mean",
+        "mean_balanced_accuracy_drop": 0.0,
+        "std": 0.0
+      },
+      {
+        "feature": "pose_quality_mean",
+        "mean_balanced_accuracy_drop": 0.031219806763285014,
+        "std": 0.0212913491296522
+      },
+      {
+        "feature": "person_count_mean",
+        "mean_balanced_accuracy_drop": 0.09281400966183573,
+        "std": 0.03130507236219447
+      },
+      {
+        "feature": "frames",
+        "mean_balanced_accuracy_drop": 0.004378019323671471,
+        "std": 0.01847335134962206
+      }
+    ]
+  },
+  "uses_learned_scaler": false
+}

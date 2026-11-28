@@ -137,8 +137,8 @@ class Dashboard(tk.Tk):
         super().__init__()
         _apply_modern_theme(self)
         self.title("Prison Video Analytics (MVP)")
-        self.geometry("720x460")
-        self.minsize(720, 460)
+        self.geometry("760x520")
+        self.minsize(720, 500)
 
         self._runner_thread: Optional[threading.Thread] = None
         self._state_path = _ui_state_path()
@@ -253,19 +253,24 @@ class Dashboard(tk.Tk):
         ttk.Button(btn_row, text="Analizi Başlat", style="Primary.TButton", command=self._start).pack(side="left")
         ttk.Button(btn_row, text="Çıkış", style="Secondary.TButton", command=self.destroy).pack(side="right")
 
-        ttk.Separator(right).grid(row=3, column=0, sticky="ew", pady=14)
+        review_row = ttk.Frame(right, style="Card.TFrame")
+        review_row.grid(row=3, column=0, sticky="ew", pady=(8, 0))
+        ttk.Button(review_row, text="Olay İnceleme", style="Secondary.TButton", command=self._open_incident).pack(side="left")
+        ttk.Button(review_row, text="Klibi İncelemeye Aktar", style="Secondary.TButton", command=self._import_clip).pack(side="left", padx=(8, 0))
 
-        ttk.Label(right, text="Durum", style="CardMuted.TLabel").grid(row=4, column=0, sticky="w")
+        ttk.Separator(right).grid(row=4, column=0, sticky="ew", pady=14)
+
+        ttk.Label(right, text="Durum", style="CardMuted.TLabel").grid(row=5, column=0, sticky="w")
         ttk.Label(right, textvariable=self.status_var, style="Card.TLabel", wraplength=300, justify="left").grid(
-            row=5, column=0, sticky="ew", pady=(6, 0)
-        )
-        ttk.Label(right, textvariable=self.hint_var, style="CardMuted.TLabel", wraplength=300, justify="left").grid(
             row=6, column=0, sticky="ew", pady=(6, 0)
         )
+        ttk.Label(right, textvariable=self.hint_var, style="CardMuted.TLabel", wraplength=300, justify="left").grid(
+            row=7, column=0, sticky="ew", pady=(6, 0)
+        )
 
-        ttk.Separator(right).grid(row=7, column=0, sticky="ew", pady=14)
+        ttk.Separator(right).grid(row=8, column=0, sticky="ew", pady=14)
 
-        ttk.Label(right, text="Kısayollar (analiz penceresi)", style="CardMuted.TLabel").grid(row=8, column=0, sticky="w")
+        ttk.Label(right, text="Kısayollar (analiz penceresi)", style="CardMuted.TLabel").grid(row=9, column=0, sticky="w")
         ttk.Label(
             right,
             text=(
@@ -276,7 +281,7 @@ class Dashboard(tk.Tk):
             style="CardMuted.TLabel",
             wraplength=300,
             justify="left",
-        ).grid(row=9, column=0, sticky="ew", pady=(6, 0))
+        ).grid(row=10, column=0, sticky="ew", pady=(6, 0))
 
     def _refresh_source_fields(self) -> None:
         t = self.source_type_var.get()
@@ -399,6 +404,36 @@ class Dashboard(tk.Tk):
 
         self._runner_thread = threading.Thread(target=run, daemon=True)
         self._runner_thread.start()
+
+    def _open_incident(self) -> None:
+        try:
+            from app.incident_analysis.presentation.workspace import IncidentWorkspace
+
+            existing = getattr(self, "_incident_ui", None)
+            if existing is not None and existing.ctx is not None and existing.root.winfo_exists():
+                existing.root.lift()
+                return
+            self._incident_ui = IncidentWorkspace(master=self)
+        except Exception as exc:
+            messagebox.showerror("Olay İnceleme", str(exc))
+
+    def _import_clip(self) -> None:
+        initial = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "data", "clips"))
+        path = filedialog.askopenfilename(
+            title="Alarm klibini incelemeye aktar",
+            initialdir=initial if os.path.isdir(initial) else None,
+            filetypes=[("Video", "*.mp4 *.avi *.mkv *.mov"), ("Tümü", "*.*")],
+        )
+        if not path:
+            return
+        self._open_incident()
+        ui = getattr(self, "_incident_ui", None)
+        if ui is None or ui.ctx is None:
+            return
+        try:
+            ui.import_clip_path(path)
+        except Exception as exc:
+            messagebox.showerror("Klip aktarma", str(exc))
 
 
 def launch_dashboard() -> None:
