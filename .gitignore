@@ -6,6 +6,7 @@ __pycache__/
 
 # Virtual environments
 .venv/
+.venv-research/
 venv/
 ENV/
 env/
@@ -21,6 +22,9 @@ Thumbs.db
 # Logs & caches
 *.log
 .pytest_cache/
+research/datasets/pose_cache/
+research/results/**/*.joblib
+research/results/**/*.pt
 .mypy_cache/
 
 # Local data artifacts (videos, logs, outputs)
@@ -33,4 +37,17 @@ project/data/ui_state.json
 
 # Trained model artifacts (keep local)
 project/models/*.pth
+
+# Incident review data stays on the machine
+project/data/incidents/
+*.sqlite
+*.sqlite3
+
+# Research runs and local videos. Manifests under datasets/manifests stay tracked.
+research/results/
+research/datasets/**/*.mp4
+research/datasets/**/*.avi
+research/datasets/**/*.mkv
+research/datasets/**/*.mov
+research/datasets/**/*.webm
 

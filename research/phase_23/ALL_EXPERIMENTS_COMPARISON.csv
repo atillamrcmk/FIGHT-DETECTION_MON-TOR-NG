@@ -1,0 +1,23 @@
+experiment_id,model,protocol,balanced_accuracy,f1,mcc,brier,role
+EXP-013,efficientnet_b0 16 mean_std,selection GroupKFold mean,0.912727,,,,"selected rgb head"
+EXP-013,efficientnet_b0 16 mean_std,confirm 21 groups once,0.857143,0.912281,0.728357,0.078364,confirm after selection
+EXP-013,pose logistic,confirm 21 groups once,0.839286,0.915254,0.727548,0.102006,same confirm
+EXP-013,efficientnet_b0 32 mean_std,selection GroupKFold mean,0.912727,,,,"tie with 16 frames, not promoted"
+EXP-013,partial fine-tune one fold one epoch,held fold 34 videos,0.500000,,,0.237941,not entered
+EXP-014,mobilenet_v3_large 16 mean_std,selection GroupKFold mean,0.910303,,,,"same protocol"
+EXP-014,resnet18 16 mean_std,selection GroupKFold mean,0.906515,,,,"same protocol"
+EXP-015,farneback flow only,selection GroupKFold mean,0.613030,,,,"not adopted"
+EXP-015,pose plus farneback,selection GroupKFold mean,0.755909,,,,"below pose 0.764242"
+EXP-015,DIS flow only,selection 168 videos,0.562273,,,,"272.56 s"
+EXP-015,pose plus DIS,selection GroupKFold mean,0.768788,,,,"0.004545 above pose; not added to the RGB stack"
+EXP-016,r3d18 frozen,selection GroupKFold mean,0.853333,0.900000,0.710345,0.085566,below rgb
+EXP-017,logistic stack pose rgb r3d,strict nested fold mean,0.933182,0.949309,0.857575,0.057439,selection winner vs rgb
+EXP-017,logistic stack pose rgb r3d,confirm once,0.875000,0.931034,0.782624,0.059803,one video above rgb confirm
+EXP-017,equal average pose rgb,strict nested fold mean,0.867879,0.909091,0.736677,0.085447,below rgb
+EXP-018,rgb 16 mean_std clean reembed,confirm,0.857143,0.912281,0.728357,0.078364,clean
+EXP-018,center occlusion,confirm,0.553571,0.193548,0.196116,0.418112,worst condition
+EXP-019,rgb16 mean_std CAM-01,confirm 21 videos,0.892857,0.928571,0.785714,0.058336,wide CI
+EXP-019,rgb16 mean_std CAM-02,confirm 21 videos,0.821429,0.896552,0.670820,0.098391,wide CI
+EXP-019,train CAM-01 eval CAM-02,unseen groups,0.642857,0.848485,0.458831,0.173143,shared groups 0
+EXP-020,rgb16 mean_std,selection OOF,0.912382,0.941176,0.828212,0.057068,ECE 0.049778
+EXP-021,temporal intervals,human CONFIRMED count 0,,,,,"blocked"

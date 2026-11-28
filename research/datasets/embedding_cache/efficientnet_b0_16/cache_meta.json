@@ -1,0 +1,7 @@
+{
+  "config": "efficientnet_b0_imagenet1k_v1,frames=16,resize=224,frozen,fp32",
+  "videos": 280,
+  "weight_sha256": "7f5810bc96def8f7552d5b7e68d53c4786f81167d28291b21c0d90e1fca14934",
+  "weight_path": "C:\\Users\\Atilla\\.cache\\torch\\hub\\checkpoints\\efficientnet_b0_rwightman-7f5810bc.pth",
+  "license_note": "torchvision EfficientNet_B0_Weights.IMAGENET1K_V1. Test k\u00fcmesi yaz\u0131lmad\u0131."
+}

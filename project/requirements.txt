@@ -8,3 +8,6 @@ scipy>=1.10
 # Optional (only needed if you want the fight clip classifier model enabled)
 torch
 torchvision
+
+# Incident review PDF export (Turkish text). JSON/CSV do not need it.
+fpdf2

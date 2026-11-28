@@ -1,0 +1,31 @@
+{
+  "contract_version": "phase-02b-1",
+  "purpose": "Daha sonraki toplu değerlendirme kaydı. Bu fazda test kümesi çalıştırılmaz.",
+  "thresholds_unchanged": {
+    "warning": 40,
+    "alarm": 70
+  },
+  "per_frame_fields": [
+    "sample_id",
+    "timestamp_ms",
+    "risk_score",
+    "risk_level",
+    "pose_quality",
+    "feature_components",
+    "processing_time_ms",
+    "error_status"
+  ],
+  "feature_components_kept_separate": [
+    "movement_score",
+    "agitation_score",
+    "interaction_score",
+    "clustering_score",
+    "scene_score",
+    "fight_model_score"
+  ],
+  "forbidden_this_phase": [
+    "threshold_tuning",
+    "test_set_model_selection",
+    "using_model_output_as_ground_truth"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "experiment_id": "EXP-001-FROZEN-BASELINE",
+  "experiment_name": "exp001-frozen-baseline",
+  "warmup_frames": 0,
+  "repeats": 1,
+  "model_name": "yolov8n-pose.pt",
+  "model_path": "project/yolov8n-pose.pt",
+  "device": "cuda",
+  "precision": "fp32",
+  "input_resolution": 640,
+  "pipeline_resize": [1280, 720],
+  "confidence_threshold": 0.25,
+  "iou_threshold": 0.45,
+  "frame_stride": 1,
+  "seed": 42,
+  "bootstrap_replicates": 1000,
+  "deterministic": true,
+  "mode": "FIGHT",
+  "positive_class": "VIOLENT",
+  "decision_rule": "alarm_trigger",
+  "continuous_score": "max_risk_score",
+  "risk_thresholds": {
+    "warning": 40.0,
+    "alarm": 70.0
+  },
+  "fight_weights": {
+    "movement": 1.0,
+    "agitation": 1.2,
+    "interaction": 1.0,
+    "clustering": 0.8,
+    "scene_motion": 0.6,
+    "bonus_fast_close_and_agitated": 12.0,
+    "fight_model": 1.6
+  },
+  "tracking": {
+    "max_distance_px": 80.0,
+    "max_age_frames": 30,
+    "min_hits": 2
+  },
+  "allowed_splits": ["train", "validation"],
+  "protocol": "research/phase_03/BASELINE_PROTOCOL.md"
+}

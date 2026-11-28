@@ -1,0 +1,10 @@
+{
+  "model": "resnet18_16",
+  "weights": "ResNet18_Weights.IMAGENET1K_V1",
+  "frames": 16,
+  "videos": 280,
+  "weight_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+  "peak_vram_bytes": 159251456,
+  "seconds": 2190.3237598000014,
+  "test_used": false
+}

@@ -9,6 +9,23 @@ Sistem, görüntüden otomatik olarak kesin bir olay kararı vermek yerine birde
 > [!IMPORTANT]
 > Bu repository bağımsız bir bilgisayarlı görü ve yazılım mühendisliği portföy çalışmasıdır. Herhangi bir kamu kurumunun resmî kamera sistemini, güvenlik altyapısını, izleme prosedürlerini veya operasyonel yapısını temsil etmez.
 
+## Olay inceleme
+
+Canlı erken uyarıya ek olarak kayıtlı videolar `Incident Analysis` çalışma alanında incelenir. Bu alan canlı FIGHT / MONITORING hattı kapalıyken de açılır.
+
+- Olay dosyası, birden fazla video, SHA-256 bütünlük özeti
+- Onaylanmadan uygulanmayan çok kameralı zaman ofseti
+- Olay içi geçici iz etiketleri (`P-001`). Yüz tanıma ve olaylar arası kimlik yoktur
+- Zaman aralığına bağlı hareket ve olası etkileşim gözlemleri
+- Operatör doğrulaması, kronoloji, JSON / CSV / PDF rapor
+
+```bash
+cd project
+python -m app.incident_analysis
+```
+
+Canlı panelden **Olay İnceleme** veya **Klibi İncelemeye Aktar** ile de açılır. Ayrıntı, sınırlar ve kurulum notu `USER_GUIDE_TR.md` ile `IMPLEMENTATION_STATUS.md` dosyalarındadır. PDF için `fpdf2` kuruludur; JSON ve CSV onsuz da yazılır.
+
 ---
 
 ## 🎯 Projenin Amacı
