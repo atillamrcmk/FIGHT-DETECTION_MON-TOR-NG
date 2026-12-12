@@ -1,0 +1,175 @@
+{
+  "protocol_id": "vid_development_v2",
+  "files_deleted": false,
+  "count": 25,
+  "samples": [
+    {
+      "sample_id": "VID_v_o_b_98",
+      "sha256": "038592dd72fa4377a8bb79e442c20662d2b158a7d8d3b210ade7bd492848571e",
+      "reason": "exact_byte_duplicate_crosses_sealed_split",
+      "content_group_id": "038592dd72fa4377a8bb79e442c20662d2b158a7d8d3b210ade7bd492848571e"
+    },
+    {
+      "sample_id": "VID_nv_b_1106",
+      "sha256": "06b05d914a66c82b05167a309f743ce0e01e2a5296660dba4270b6f72f7a2bb9",
+      "reason": "exact_byte_duplicate_crosses_sealed_split",
+      "content_group_id": "06b05d914a66c82b05167a309f743ce0e01e2a5296660dba4270b6f72f7a2bb9"
+    },
+    {
+      "sample_id": "VID_nv_b_762",
+      "sha256": "0dce48ee8e5176b9eeb19659c5d87f77beb2716c57439efe03fa5e9913b6433c",
+      "reason": "exact_byte_duplicate_within_development",
+      "content_group_id": "0dce48ee8e5176b9eeb19659c5d87f77beb2716c57439efe03fa5e9913b6433c",
+      "canonical_sample_id": "VID_nv_b_751"
+    },
+    {
+      "sample_id": "VID_nv_b_800",
+      "sha256": "2b8a6e885543238814b09cf7593c012938607d0c649c22675b1c801cdef3f0ce",
+      "reason": "exact_byte_duplicate_within_development",
+      "content_group_id": "2b8a6e885543238814b09cf7593c012938607d0c649c22675b1c801cdef3f0ce",
+      "canonical_sample_id": "VID_nv_b_797"
+    },
+    {
+      "sample_id": "VID_v_s_b_213",
+      "sha256": "325eaa99fdf748ba3e6f2738c3d3bb4b407cff50a61ea81d22269994f2645ec5",
+      "reason": "exact_byte_duplicate_within_development",
+      "content_group_id": "325eaa99fdf748ba3e6f2738c3d3bb4b407cff50a61ea81d22269994f2645ec5",
+      "canonical_sample_id": "VID_v_s_b_212"
+    },
+    {
+      "sample_id": "VID_v_d_b_54",
+      "sha256": "35218f23ad97f74560465e26642d101d9d5f21f8cf07190d62bc6da50091eb19",
+      "reason": "exact_byte_duplicate_within_development",
+      "content_group_id": "35218f23ad97f74560465e26642d101d9d5f21f8cf07190d62bc6da50091eb19",
+      "canonical_sample_id": "VID_v_d_b_52"
+    },
+    {
+      "sample_id": "VID_v_c_b_235",
+      "sha256": "3a2abb1a20f6ed2f19405b792544b44cae4a896a19ce1f9b0784cffdbe778747",
+      "reason": "exact_byte_duplicate_crosses_sealed_split",
+      "content_group_id": "3a2abb1a20f6ed2f19405b792544b44cae4a896a19ce1f9b0784cffdbe778747"
+    },
+    {
+      "sample_id": "VID_v_o_b_105",
+      "sha256": "40d41bfa10cf9c69ca7b7fb905ac02a1f179e2f6b0e7ba15d5f3ef28801c40bc",
+      "reason": "exact_byte_duplicate_crosses_sealed_split",
+      "content_group_id": "40d41bfa10cf9c69ca7b7fb905ac02a1f179e2f6b0e7ba15d5f3ef28801c40bc"
+    },
+    {
+      "sample_id": "VID_nv_b_563",
+      "sha256": "4518be3f3b9108211ba390811b4bf0a6b577a4b40d49d18b899e47a0339174b4",
+      "reason": "exact_byte_duplicate_within_development",
+      "content_group_id": "4518be3f3b9108211ba390811b4bf0a6b577a4b40d49d18b899e47a0339174b4",
+      "canonical_sample_id": "VID_nv_b_550"
+    },
+    {
+      "sample_id": "VID_v_c_b_391",
+      "sha256": "4c5ddd355f147da18f59e4f21001d902fed723242341e4b364db78a28ccad399",
+      "reason": "exact_byte_duplicate_within_development",
+      "content_group_id": "4c5ddd355f147da18f59e4f21001d902fed723242341e4b364db78a28ccad399",
+      "canonical_sample_id": "VID_v_c_b_390"
+    },
+    {
+      "sample_id": "VID_v_d_b_287",
+      "sha256": "521aa7c36b1ccb6f3f47d70504b62c3e648e2297ee305f4e36d6601a27cb36c3",
+      "reason": "exact_byte_duplicate_within_development",
+      "content_group_id": "521aa7c36b1ccb6f3f47d70504b62c3e648e2297ee305f4e36d6601a27cb36c3",
+      "canonical_sample_id": "VID_v_d_b_286"
+    },
+    {
+      "sample_id": "VID_nv_b_520",
+      "sha256": "5b8762ab069023eb01e13001aec11cc9c1398c1983ed4f07b11191eb92241f0f",
+      "reason": "exact_byte_duplicate_within_development",
+      "content_group_id": "5b8762ab069023eb01e13001aec11cc9c1398c1983ed4f07b11191eb92241f0f",
+      "canonical_sample_id": "VID_nv_b_519"
+    },
+    {
+      "sample_id": "VID_nv_b_545",
+      "sha256": "60e80a97259060ff5dc0a3a30fee9e9bf6381c40ac3426dcfb2c1226c8403618",
+      "reason": "exact_byte_duplicate_within_development",
+      "content_group_id": "60e80a97259060ff5dc0a3a30fee9e9bf6381c40ac3426dcfb2c1226c8403618",
+      "canonical_sample_id": "VID_nv_b_544"
+    },
+    {
+      "sample_id": "VID_nv_b_487",
+      "sha256": "71784c4bff43ab0609ebba06a3487de8521cc016875505627b516a3d3f8e792e",
+      "reason": "exact_byte_duplicate_within_development",
+      "content_group_id": "71784c4bff43ab0609ebba06a3487de8521cc016875505627b516a3d3f8e792e",
+      "canonical_sample_id": "VID_nv_b_486"
+    },
+    {
+      "sample_id": "VID_v_o_b_66",
+      "sha256": "739ff617a2e5ee957ae9d4335ffe01b7ae4100f663f6a621d9b52d54987b8e2e",
+      "reason": "exact_byte_duplicate_crosses_sealed_split",
+      "content_group_id": "739ff617a2e5ee957ae9d4335ffe01b7ae4100f663f6a621d9b52d54987b8e2e"
+    },
+    {
+      "sample_id": "VID_nv_b_531",
+      "sha256": "75c01fba27f153ba4d9d339bfb8b3459daf2d5ef95e4486598bcf793897c107e",
+      "reason": "exact_byte_duplicate_within_development",
+      "content_group_id": "75c01fba27f153ba4d9d339bfb8b3459daf2d5ef95e4486598bcf793897c107e",
+      "canonical_sample_id": "VID_nv_b_530"
+    },
+    {
+      "sample_id": "VID_v_s_b_211",
+      "sha256": "840f23abdba2393a05bdfe76ce9593a7e6a74d55576a1eafe9d5d6948097d550",
+      "reason": "exact_byte_duplicate_within_development",
+      "content_group_id": "840f23abdba2393a05bdfe76ce9593a7e6a74d55576a1eafe9d5d6948097d550",
+      "canonical_sample_id": "VID_v_s_b_210"
+    },
+    {
+      "sample_id": "VID_nv_b_925",
+      "sha256": "9b071267b4e73f4d645c2c1edfff5356eb57698c1552377ff437fbfd617f6467",
+      "reason": "exact_byte_duplicate_within_development",
+      "content_group_id": "9b071267b4e73f4d645c2c1edfff5356eb57698c1552377ff437fbfd617f6467",
+      "canonical_sample_id": "VID_nv_b_924"
+    },
+    {
+      "sample_id": "VID_nv_b_483",
+      "sha256": "a3399940286e847928f02d278c422785e3787f798dcaeec7826161c9077c423f",
+      "reason": "exact_byte_duplicate_within_development",
+      "content_group_id": "a3399940286e847928f02d278c422785e3787f798dcaeec7826161c9077c423f",
+      "canonical_sample_id": "VID_nv_b_482"
+    },
+    {
+      "sample_id": "VID_nv_b_698",
+      "sha256": "a70e58bdcf109989fbdee3d58de810dd79eaeefc335becb6830e5407125ed66d",
+      "reason": "exact_byte_duplicate_crosses_sealed_split",
+      "content_group_id": "a70e58bdcf109989fbdee3d58de810dd79eaeefc335becb6830e5407125ed66d"
+    },
+    {
+      "sample_id": "VID_nv_b_1105",
+      "sha256": "b09201fcc7b66c874304b9ce64435630df03a4221c56f3a15352065d83f76049",
+      "reason": "exact_byte_duplicate_crosses_sealed_split",
+      "content_group_id": "b09201fcc7b66c874304b9ce64435630df03a4221c56f3a15352065d83f76049"
+    },
+    {
+      "sample_id": "VID_nv_b_508",
+      "sha256": "c00c188072b8e082ab340ff088d4b91bfceea24196414d9fe855f278b328f100",
+      "reason": "exact_byte_duplicate_within_development",
+      "content_group_id": "c00c188072b8e082ab340ff088d4b91bfceea24196414d9fe855f278b328f100",
+      "canonical_sample_id": "VID_nv_b_507"
+    },
+    {
+      "sample_id": "VID_nv_b_492",
+      "sha256": "c917c23e7f2550a02a3b7151918174b26de32b5d3bca6b13eea3a801678adfc0",
+      "reason": "exact_byte_duplicate_within_development",
+      "content_group_id": "c917c23e7f2550a02a3b7151918174b26de32b5d3bca6b13eea3a801678adfc0",
+      "canonical_sample_id": "VID_nv_b_491"
+    },
+    {
+      "sample_id": "VID_v_s_b_218",
+      "sha256": "e3590c29d20c1caed1e34795a940e99a384fa8003815526af4fd3fd728d541a6",
+      "reason": "exact_byte_duplicate_within_development",
+      "content_group_id": "e3590c29d20c1caed1e34795a940e99a384fa8003815526af4fd3fd728d541a6",
+      "canonical_sample_id": "VID_v_s_b_217"
+    },
+    {
+      "sample_id": "VID_nv_b_1326",
+      "sha256": "f74db76471062ff1b75e25cd0af8c7af78efb62add3ece04606a7f80e75b9329",
+      "reason": "exact_byte_duplicate_within_development",
+      "content_group_id": "f74db76471062ff1b75e25cd0af8c7af78efb62add3ece04606a7f80e75b9329",
+      "canonical_sample_id": "VID_nv_b_1325"
+    }
+  ]
+}
