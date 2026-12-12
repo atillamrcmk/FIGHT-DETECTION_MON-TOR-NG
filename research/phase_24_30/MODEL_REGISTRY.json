@@ -1,0 +1,54 @@
+{
+  "phase": "24-30",
+  "production_approved": false,
+  "live_thresholds_changed": false,
+  "frozen_hgb": {
+    "path": "research/results/EXP-003-CLASSICAL/hist_gradient_boosting.joblib",
+    "sha256": "e2396b3a2041e5c500c9f33a86ae1ab417bc0382287ca50de97ce12138ae5796",
+    "retrained": false,
+    "sha256_unchanged_after_zero_shot": true
+  },
+  "selection_rule": "AIRTLab phase-23 selection GroupKFold balanced accuracy. External scores do not change it.",
+  "development_selection": {
+    "single_rgb": {
+      "model_id": "efficientnet_b0_16_mean_std",
+      "balanced_accuracy": 0.9127272727272728,
+      "weights": "torchvision EfficientNet_B0_Weights.IMAGENET1K_V1",
+      "weights_sha256": "7f5810bc96def8f7552d5b7e68d53c4786f81167d28291b21c0d90e1fca14934",
+      "pooling": "mean_std",
+      "frames": 16,
+      "head": "LogisticRegression max_iter=2000 class_weight=balanced random_state=42",
+      "threshold": 0.5
+    },
+    "fusion": {
+      "model_id": "logistic_stack_pose_rgb_r3d",
+      "selection_fold_mean_balanced_accuracy": 0.9331818181818182,
+      "confirm_balanced_accuracy": 0.875,
+      "confirm_note": "One video above the EfficientNet confirm score. Confirm does not re-rank."
+    }
+  },
+  "external_evaluation": {
+    "dataset_id": "surveillance_fight",
+    "result": "research/results/EXP-026-ZERO-SHOT/surveillance_fight.json",
+    "paired": "research/results/EXP-026-ZERO-SHOT/surveillance_fight_paired.json",
+    "manifest_sha256": "74745fc5f29c73e6456b5ff388603d8493ea60acf6748f7c5337c3a57e5c30b7",
+    "training_allowed": false,
+    "used_for_selection": false,
+    "highest_point_balanced_accuracy": {
+      "model_id": "resnet18_16_mean_std",
+      "balanced_accuracy": 0.7166666666666667,
+      "selected": false,
+      "reason": "Paired group-bootstrap difference versus the live rule and versus EfficientNet includes 0."
+    }
+  },
+  "not_trained_this_phase": [
+    "VideoMAE",
+    "X3D",
+    "MoViNet",
+    "VideoSwin",
+    "TimeSformer",
+    "R(2+1)D-18",
+    "MC3-18",
+    "multi_dataset_heads"
+  ]
+}

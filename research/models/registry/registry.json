@@ -1,0 +1,149 @@
+{
+  "registry_id": "cctv_violence_v1",
+  "date": "2026-11-29",
+  "focus": "cctv_violence_detection",
+  "production_approved": false,
+  "copied_to_live_app": false,
+  "live_thresholds": {"warning": 40, "alarm": 70, "changed": false},
+  "decision_scope": "Sahne düzeyi sınıflandırma ve insan incelemesine yardımcı gözlem. Kimlik, suçluluk, niyet veya disiplin sorumluluğu üretilmez.",
+  "forbidden_outputs": ["identity", "guilt", "intent", "disciplinary_responsibility"],
+  "sealed_tests_not_for_optimization": ["airtlab_seed42 test", "surveillance_fight external", "vid_blurred_seed31 sealed_test"],
+  "frozen_reference": {
+    "id": "hist_gradient_boosting",
+    "status": "frozen_scientific_reference",
+    "path": "research/results/EXP-003-CLASSICAL/hist_gradient_boosting.joblib",
+    "sha256": "e2396b3a2041e5c500c9f33a86ae1ab417bc0382287ca50de97ce12138ae5796",
+    "bytes": 179568,
+    "mutable": false,
+    "preserved_results": {
+      "airtlab_sealed_f1": 0.826087,
+      "airtlab_sealed_balanced_accuracy": 0.746377,
+      "airtlab_sealed_pipeline_fps": 28.75,
+      "surveillance_fight_external_balanced_accuracy": 0.613333,
+      "source": "research/phase_31_37/ALL_EXPERIMENTS_COMPARISON.csv"
+    }
+  },
+  "active_candidates": [
+    {
+      "id": "mathematical_risk_engine",
+      "family": "rules",
+      "status": "active",
+      "path": "project/app/risk/fight_risk_engine.py",
+      "monitoring_path": "project/app/risk/monitoring_risk_engine.py",
+      "external_balanced_accuracy": 0.71,
+      "external_name": "live_alarm_rule",
+      "note": "Canlı FIGHT skoru ve 40/70 eşikleri. Araştırma adayı olarak durur. Eşikler değiştirilmedi."
+    },
+    {
+      "id": "yolov8n_pose",
+      "family": "pose",
+      "status": "active",
+      "path": "project/yolov8n-pose.pt",
+      "note": "Kişi ve iskelet tespiti. Kimlik eşlemesi yapmaz."
+    },
+    {
+      "id": "resnet18",
+      "family": "rgb",
+      "status": "active",
+      "external_balanced_accuracy": 0.716667,
+      "development_fold_mean_balanced_accuracy": 0.906515,
+      "note": "Surveillance Fight harici testinde ölçülen en yüksek dengeli doğruluk. Seçim bu skora göre yapılmadı."
+    },
+    {
+      "id": "efficientnet_b0",
+      "family": "rgb",
+      "status": "active",
+      "development_confirm_balanced_accuracy": 0.857143,
+      "development_fold_mean_balanced_accuracy": 0.912727,
+      "external_balanced_accuracy": 0.683333,
+      "note": "AIRTLab geliştirme onayı. Harici testte ResNet18 ve canlı kuralın altında. Birleşik VID eğitimi seçim kat ortalamasını 0.849545'e düşürdü ve benimsenmedi."
+    },
+    {
+      "id": "r3d_18",
+      "family": "video",
+      "status": "active",
+      "external_balanced_accuracy": 0.66,
+      "development_fold_mean_balanced_accuracy": 0.853333,
+      "note": "Mevcut video adayı. Harici testte RGB adaylarının altında. Ağırlık dosyası değiştirilmedi."
+    },
+    {
+      "id": "hybrid_pose_efficientnet_r3d",
+      "family": "fusion",
+      "status": "active",
+      "development_confirm_balanced_accuracy": 0.875,
+      "development_fold_mean_balanced_accuracy": 0.933182,
+      "external_balanced_accuracy": 0.71,
+      "note": "Üç kol: poz, EfficientNet-B0, R3D-18. Harici testte canlı kuralla aynı dengeli doğruluk. Canlı uygulamaya kopyalanmadı."
+    }
+  ],
+  "retired": [
+    {
+      "id": "gru_skeleton",
+      "status": "retired",
+      "code_path": "research/experiments/exp004_skeleton/train_gru.py",
+      "code_archived": false,
+      "reason": "Seçim dengeli doğruluğu 0.598732. Test importu _normalize fonksiyonunu kullandığı için betik yerinde bırakıldı. Ağırlıklar EXP-004-GRU altında duruyor."
+    },
+    {
+      "id": "temporal_cnn_skeleton",
+      "status": "retired",
+      "code_path": "archive/legacy_experiments/exp004_skeleton/train_tcn.py",
+      "code_archived": true,
+      "reason": "Seçim dengeli doğruluğu 0.613225. Aktif içe aktarma yok. Sonuçlar EXP-004-TCN altında duruyor."
+    },
+    {
+      "id": "small_rgb_cnn",
+      "status": "retired",
+      "code_path": "archive/legacy_experiments/exp005_rgb/train_small.py",
+      "code_archived": true,
+      "reason": "Seçim dengeli doğruluğu 0.5. Aktif içe aktarma yok. Sonuçlar EXP-005-RGB-SMALL altında duruyor."
+    },
+    {
+      "id": "temporal_transformer_head",
+      "status": "retired",
+      "code_path": "research/experiments/exp010_temporal/train.py",
+      "code_archived": false,
+      "reason": "Doğrulama dengeli doğruluğu 0.729167. load_embeddings sonraki deneylerin bağımlılığı olduğu için dosya arşivlenmedi. Transformer dalı aktif aday değildir."
+    },
+    {
+      "id": "farneback_optical_flow",
+      "status": "retired",
+      "code_path": "archive/legacy_experiments/exp015_optical_flow/run.py",
+      "code_archived": true,
+      "reason": "Poz ile birleşince seçim dengeli doğruluğu 0.755909, yalnız poz 0.764242. Hibrite alınmadı."
+    },
+    {
+      "id": "dis_optical_flow",
+      "status": "retired",
+      "code_path": "archive/legacy_experiments/exp015_optical_flow/dense_dis.py",
+      "code_archived": true,
+      "reason": "Seçimde poz üzerine 0.004545 puan. Onay skoru yok. Aktif üç kollu hibrit akış özelliği kullanmıyor. Sonuç dosyası adopted_into_hybrid true bayrağını koruyor."
+    },
+    {
+      "id": "regularized_hgb",
+      "status": "retired",
+      "path": "research/results/EXP-007-REGULARIZED-HGB/hist_gradient_boosting_regularized.joblib",
+      "sha256": "e7845480313622e7a94fc2ae1ed7e66afd9414d3b8f58eef9d1c2cab06c2038b",
+      "code_archived": false,
+      "reason": "Dondurulmuş HGB dosyasının yerine geçmedi. train.py içindeki matrix fonksiyonu sonraki deneylerin bağımlılığıdır."
+    },
+    {
+      "id": "vid_combined_efficientnet",
+      "status": "retired",
+      "code_archived": false,
+      "reason": "AIRTLab seçim kat ortalaması 0.912727'den 0.849545'e düştü. Eşli aralık sıfırın altında."
+    },
+    {
+      "id": "efficientnet_contrast_augmentation",
+      "status": "retired",
+      "code_archived": false,
+      "reason": "Nokta kuralı uygun gördü. Temiz ve kontrast koşullarında eşli aralıklar sıfırı içeriyor. Kayıt benimsenmedi."
+    },
+    {
+      "id": "stack_rule_pose_efficientnet_r3d",
+      "status": "retired",
+      "code_archived": false,
+      "reason": "Nokta tahmin EfficientNet üzerinde. Eşli aralık sıfırı içeriyor. Canlı 40/70 değişmedi."
+    }
+  ]
+}

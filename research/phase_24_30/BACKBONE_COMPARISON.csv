@@ -1,0 +1,11 @@
+model,split,role,balanced_accuracy,f1,mcc,roc_auc,notes
+efficientnet_b0_16_mean_std,AIRTLab selection GroupKFold,development_selection,0.9127272727272728, , , ,Selected single RGB model. Confirm is not this row.
+efficientnet_b0_16_mean_std,AIRTLab confirm,development_confirm_once,0.8571428571428572,0.912280701754386,0.7283570407292298,0.9744897959183674,Does not change the selection.
+mobilenet_v3_large_16_mean_std,AIRTLab selection GroupKFold,development_selection,0.9103030303030302,,,,Not selected.
+resnet18_16_mean_std,AIRTLab selection GroupKFold,development_selection,0.9065151515151515,,,,Not selected on development data.
+r3d18,AIRTLab selection GroupKFold,development_selection,0.8533333333333333,,,,Below EfficientNet on the selection split.
+efficientnet_b0_16_mean_std,Surveillance Fight zero-shot,external_not_for_selection,0.6833333333333333,0.7368421052631579,0.40135294914384717,0.7192,Same head and threshold 0.5.
+mobilenet_v3_large_16_mean_std,Surveillance Fight zero-shot,external_not_for_selection,0.5933333333333334,0.6514285714285714,0.19798989873223333,0.6772444444444444,Domain shift. Not a new ranking.
+resnet18_16_mean_std,Surveillance Fight zero-shot,external_not_for_selection,0.7166666666666667,0.7400611620795107,0.4405286596545492,0.7746666666666666,Highest external point estimate. Paired interval versus EfficientNet and versus the live rule includes 0.
+r3d18,Surveillance Fight zero-shot,external_not_for_selection,0.66,0.68125,0.32288294111823,0.7189333333333333,Not promoted.
+partial_finetune_efficientnet,one selection fold one epoch,rejected,0.5,,,,FAZ 23 pilot. Not repeated.
