@@ -50,4 +50,12 @@ research/datasets/**/*.avi
 research/datasets/**/*.mkv
 research/datasets/**/*.mov
 research/datasets/**/*.webm
+research/datasets/**/*.rar
+research/datasets/**/*.zip
 
+# Raw data and regenerable feature caches. Files already tracked stay tracked.
+research/datasets/raw/
+research/datasets/embedding_cache/
+
+# Frontend build tools. The built dist folder stays tracked so the app runs without Node.
+node_modules/

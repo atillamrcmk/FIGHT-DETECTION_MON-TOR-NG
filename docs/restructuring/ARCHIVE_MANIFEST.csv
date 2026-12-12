@@ -1,0 +1,20 @@
+path,bytes,purpose,active_use,dependencies,scientific_importance,action,notes
+archive/legacy_experiments/exp004_skeleton/train_tcn.py,small,Temporal CNN training script,none,historical results only,selection balanced accuracy 0.613225,ARCHIVE,moved from research/experiments/exp004_skeleton/train_tcn.py
+archive/legacy_experiments/exp005_rgb/train_small.py,small,Small RGB CNN training script,none,historical results only,selection balanced accuracy 0.5,ARCHIVE,moved from research/experiments/exp005_rgb/train_small.py
+archive/legacy_experiments/exp015_optical_flow/run.py,small,Farneback feature experiment,none,EXP-015 results,not adopted into hybrid,ARCHIVE,moved from research/experiments/exp015_optical_flow/run.py
+archive/legacy_experiments/exp015_optical_flow/dense_dis.py,small,DIS optical flow experiment,none,EXP-015 results,selection gain 0.004545 and confirm not scored,ARCHIVE,json flag adopted_into_hybrid remains true in the result file
+research/experiments/exp004_skeleton/train_tcn.py,stub,Pointer that does not train,operator lookup,archive copy,preserved path,KEEP_ACTIVE,raises SystemExit with the archive path
+research/experiments/exp005_rgb/train_small.py,stub,Pointer that does not train,operator lookup,archive copy,preserved path,KEEP_ACTIVE,raises SystemExit with the archive path
+research/experiments/exp015_optical_flow/run.py,stub,Pointer that does not train,operator lookup,archive copy,preserved path,KEEP_ACTIVE,raises SystemExit with the archive path
+research/experiments/exp004_skeleton/train_gru.py,kept,GRU experiment and _normalize,test_extensions.py,pose cache,retired model,KEEP_ACTIVE,active import prevents archiving
+research/experiments/exp010_temporal/train.py,kept,Temporal heads including transformer,later experiments via load_embeddings,embedding cache,transformer validation balanced accuracy 0.729167,KEEP_ACTIVE,transformer branch retired in the registry
+research/experiments/exp007_regularized/train.py,kept,Feature matrix helper and regularized HGB,later experiments,frozen HGB is separate,regularized file was not adopted,KEEP_ACTIVE,does not overwrite frozen HGB
+research/results,31038022,Experiment outputs including failed runs,reproducibility,scripts and reports,required record,KEEP_ACTIVE,not moved
+research/datasets/raw,21131044097,Raw videos,research,manifests,required,KEEP_ACTIVE,not modified
+research/datasets/embedding_cache,455713613,Feature caches,published experiments,cache_recipes.json,required for local reproduction,REGENERABLE_CACHE,not deleted
+research/datasets/pose_cache,101623053,Pose cache,published experiments,cache_pose.py,required for local reproduction,REGENERABLE_CACHE,not deleted
+__pycache__ and .pytest_cache,1105579,Interpreter cache,none,none,none,SAFE_TEMPORARY_CLEANUP,deleted then partially recreated by pytest
+.venv-research,3857386383,Research virtualenv,tests and runner,not system Python,environment,KEEP_ACTIVE,not modified
+Picture9.png,711067,Root image,no code import,unknown,unknown,REVIEW_REQUIRED,not deleted
+Picture10.png,832722,Root image,no code import,unknown,unknown,REVIEW_REQUIRED,not deleted
+project/models/fight_mobilenetv3_small.pth,0,Optional live fight weights,code disables itself when missing,pipeline,live model absent,REVIEW_REQUIRED,mathematical engine still runs
