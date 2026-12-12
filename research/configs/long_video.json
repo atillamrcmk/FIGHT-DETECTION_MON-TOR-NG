@@ -1,0 +1,121 @@
+{
+  "task": "evaluate-long-video",
+  "protocol_id": "long_video_benchmark_v1",
+  "stage": "report",
+  "device": "auto",
+  "frozen_at": "2026-12-11T15:25:07+00:00",
+  "selected_on": "development",
+  "default_profile": "slowfast_r50_dengeli",
+  "profiles": {
+    "slowfast_r50_dengeli": {
+      "model_id": "slowfast_r50",
+      "window_s": 2.0,
+      "stride_s": 1.0,
+      "scorer": {
+        "type": "linear",
+        "head": "slowfast_r50_busvid.npz",
+        "view": "roi"
+      },
+      "events": {
+        "enter": 0.679178699175393,
+        "exit_ratio": 0.7,
+        "smooth_s": 3.0,
+        "min_duration_s": 2.0,
+        "merge_gap_s": 3.0
+      },
+      "clip_margin_s": 3.0
+    },
+    "slowfast_r50_tarama": {
+      "model_id": "slowfast_r50",
+      "window_s": 2.0,
+      "stride_s": 1.0,
+      "scorer": {
+        "type": "linear",
+        "head": "slowfast_r50_busvid.npz",
+        "view": "roi"
+      },
+      "events": {
+        "enter": 0.3775406687981454,
+        "exit_ratio": 0.7,
+        "smooth_s": 3.0,
+        "min_duration_s": 2.0,
+        "merge_gap_s": 3.0
+      },
+      "clip_margin_s": 3.0
+    },
+    "x3d_m_dengeli": {
+      "model_id": "x3d_m",
+      "window_s": 4.0,
+      "stride_s": 1.0,
+      "scorer": {
+        "type": "linear",
+        "head": "x3d_m_bus.npz",
+        "view": "full"
+      },
+      "events": {
+        "enter": 0.9241418199787566,
+        "exit_ratio": 0.7,
+        "smooth_s": 3.0,
+        "min_duration_s": 2.0,
+        "merge_gap_s": 3.0
+      },
+      "clip_margin_s": 3.0
+    },
+    "x3d_m_tarama": {
+      "model_id": "x3d_m",
+      "window_s": 4.0,
+      "stride_s": 1.0,
+      "scorer": {
+        "type": "linear",
+        "head": "x3d_m_bus.npz",
+        "view": "full"
+      },
+      "events": {
+        "enter": 0.9241418199787566,
+        "exit_ratio": 0.7,
+        "smooth_s": 3.0,
+        "min_duration_s": 2.0,
+        "merge_gap_s": 3.0
+      },
+      "clip_margin_s": 3.0
+    },
+    "vadclip_dengeli": {
+      "model_id": "vadclip",
+      "window_s": 0.5333333333333333,
+      "stride_s": 0.5333333333333333,
+      "scorer": {
+        "type": "vadclip",
+        "checkpoint": "ucf",
+        "output": "violence",
+        "view": "roi"
+      },
+      "events": {
+        "enter": 0.6224593312018546,
+        "exit_ratio": 0.7,
+        "smooth_s": 5.0,
+        "min_duration_s": 2.0,
+        "merge_gap_s": 3.0
+      },
+      "clip_margin_s": 3.0
+    },
+    "vadclip_tarama": {
+      "model_id": "vadclip",
+      "window_s": 0.5333333333333333,
+      "stride_s": 0.5333333333333333,
+      "scorer": {
+        "type": "vadclip",
+        "checkpoint": "ucf",
+        "output": "violence",
+        "view": "roi"
+      },
+      "events": {
+        "enter": 0.2689414213699951,
+        "exit_ratio": 0.7,
+        "smooth_s": 5.0,
+        "min_duration_s": 2.0,
+        "merge_gap_s": 3.0
+      },
+      "clip_margin_s": 3.0
+    }
+  }
+}
