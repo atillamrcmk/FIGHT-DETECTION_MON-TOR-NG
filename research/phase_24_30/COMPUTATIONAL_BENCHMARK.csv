@@ -1,0 +1,10 @@
+model,dataset,wall_seconds,video_seconds,video_seconds_per_wall_second,peak_vram_bytes,peak_ram_bytes,failure_rate,notes
+efficientnet_b0_16_mean_std,Surveillance Fight 300 clips,70.07473040000013,646.008,9.218843887268081,193946112,,0,16-frame embedding. Not every-frame inference. Peak RAM was not recorded.
+mobilenet_v3_large_16_mean_std,Surveillance Fight 300 clips,59.35445830000026,646.008,10.883900190527006,139402752,,0,16-frame embedding.
+resnet18_16_mean_std,Surveillance Fight 300 clips,69.48618720000013,646.008,9.296926857428707,159251456,,0,16-frame embedding.
+r3d18,Surveillance Fight 300 clips,71.21849370000018,646.008,9.070789993414287,223339520,,0,16-frame clip tensor.
+live_alarm_rule,Surveillance Fight 300 clips,426.55332350000026,646.008,1.5144835696022882,,,0,Pose analysis shared by the rule and the pose features. Thresholds 40 and 70. Peak RAM and peak VRAM were not recorded for this loop.
+frozen_hgb,Surveillance Fight 300 clips,,,,,,0,Predict time was not separated from the shared pose extract. Model file was not rewritten.
+pose_logistic,Surveillance Fight 300 clips,,,,,,0,Uses the same pose extract.
+logistic_stack_pose_rgb_r3d,Surveillance Fight 300 clips,,,,,,0,CPU logistic on three already computed score columns. Separate wall time was not recorded.
+full_zero_shot_process,Surveillance Fight,725.52,646.008,,,,0,Process elapsed_ms 725520. Includes embeddings and pose. One GPU job.

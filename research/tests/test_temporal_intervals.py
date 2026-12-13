@@ -1,5 +1,6 @@
 import unittest
 
+from research.dataset_tools.annotations import next_revision
 from research.experiments.exp021_temporal.interval_eval import evaluate_intervals
 
 
@@ -19,6 +20,10 @@ class TemporalIntervalTests(unittest.TestCase):
         )
         self.assertEqual(result["status"], "scored")
         self.assertAlmostEqual(result["mean_iou"], 0.5)
+
+    def test_resave_stays_unconfirmed_and_versions(self):
+        self.assertEqual(next_revision(None), 1)
+        self.assertEqual(next_revision({"revision": 2, "review_status": "CONFIRMED"}), 3)
 
 
 if __name__ == "__main__":

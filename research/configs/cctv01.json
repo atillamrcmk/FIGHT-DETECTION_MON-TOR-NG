@@ -1,0 +1,17 @@
+{
+  "task": "train",
+  "experiment_id": "CCTV-01",
+  "allow_training": true,
+  "allow_sealed_scoring": false,
+  "stage": "fit",
+  "protocol_path": "research/datasets/splits/vid_development_protocol_v2.json",
+  "development_manifest_path": "research/datasets/manifests/vid_development_v2.jsonl",
+  "dataset_id": "vid_blurred",
+  "model_id": "vid_top2",
+  "model_ids": [
+    "x3d_m",
+    "slowfast_r50"
+  ],
+  "seed": 31,
+  "folds": 5
+}

@@ -1,0 +1,27 @@
+{
+  "disclaimer": "Bu liste yetkili personelin incelemesi için sahne düzeyinde öneridir. Listede olay bulunmaması, kayıtta olay yaşanmadığının kanıtı değildir. Kimlik, suçluluk, niyet, ihmal veya disiplin sorumluluğu hakkında sonuç içermez.",
+  "event_id": "ARALIK-0000314000-0000333000",
+  "order": 1,
+  "category": "OLASI_FIZIKSEL_SIDDET",
+  "source_file": "2018-03-07.bus.G508.mkv",
+  "source_sha256": "cc01a3bee02c6c2940dc70a22b1b1a6cbfd7551c8a5c6444b437c94af1e3a35d",
+  "start_s": 314.0,
+  "end_s": 333.0,
+  "score": 0.978029,
+  "mean_score": 0.814474,
+  "peak_s": 327.5,
+  "start": "00:05:14.000",
+  "end": "00:05:33.000",
+  "duration_s": 19.0,
+  "clip": {
+    "file": "ARALIK-0000314000-0000333000.mp4",
+    "sha256": "8bbf1cc2c026972a0a89518a53c27271ecc5ca7accd5b59b77446969e189e862",
+    "source_start_s": 311.034,
+    "source_end_s": 336.0,
+    "frames": 397,
+    "codec": "libx264",
+    "audio": false,
+    "note": "Yeniden kodlanmış inceleme kopyasıdır. Asıl kayıt kaynak videodur."
+  },
+  "clip_file": "clips/ARALIK-0000314000-0000333000.mp4"
+}

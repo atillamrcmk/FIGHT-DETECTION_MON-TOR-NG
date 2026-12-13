@@ -1,0 +1,10 @@
+{
+  "dataset_id": "surveillance_fight",
+  "role": "external_evaluation_only",
+  "assigned_split": "external_test",
+  "manifest_sha256": "74745fc5f29c73e6456b5ff388603d8493ea60acf6748f7c5337c3a57e5c30b7",
+  "videos": 300,
+  "source_groups": 74,
+  "training_allowed": false,
+  "threshold_learning_allowed": false
+}

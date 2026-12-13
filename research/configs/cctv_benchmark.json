@@ -1,0 +1,23 @@
+{
+  "protocol_id": "cctv_violence_benchmark_v1",
+  "primary_metric": "balanced_accuracy",
+  "secondary_metrics": [
+    "f1",
+    "recall",
+    "precision",
+    "specificity",
+    "mcc",
+    "roc_auc",
+    "pr_auc",
+    "seconds_per_video",
+    "peak_vram_bytes",
+    "peak_ram_bytes",
+    "analysis_failure_rate"
+  ],
+  "long_reference_metrics": ["false_alarms_per_hour", "detection_latency_seconds"],
+  "derive_false_alarms_per_hour_from_short_clips": false,
+  "compare_scores_across_protocols": false,
+  "positive_class": "VIOLENT",
+  "decision_scope": "scene_classification_for_human_review",
+  "forbidden_outputs": ["identity", "guilt", "intent", "disciplinary_responsibility"]
+}

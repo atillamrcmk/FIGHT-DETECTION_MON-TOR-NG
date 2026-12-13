@@ -46,6 +46,12 @@ class AnnotationRepository:
         return found
 
 
+def next_revision(existing: dict | None) -> int:
+    if not existing:
+        return 1
+    return int(existing.get("revision") or 1) + 1
+
+
 def _check(row: dict) -> dict:
     required = ("sample_id", "annotation_id", "label", "review_status", "annotation_source")
     missing = [key for key in required if key not in row]

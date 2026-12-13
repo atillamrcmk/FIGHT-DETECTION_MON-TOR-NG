@@ -1,0 +1,50 @@
+{
+  "rebuild_during_restructuring": false,
+  "caches": [
+    {
+      "id": "pose_yolov8n_exp001",
+      "path": "research/datasets/pose_cache/yolov8n-pose-imgsz640-exp001",
+      "kind": "pose",
+      "command": "python -m research.experiments.exp004_skeleton.cache_pose",
+      "config": "research/configs/exp001_frozen_baseline.json",
+      "deleted": false
+    },
+    {
+      "id": "rgb_efficientnet_b0_16",
+      "path": "research/datasets/embedding_cache/efficientnet_b0_16",
+      "kind": "rgb_embedding",
+      "command": "python -m research.experiments.exp009_efficientnet.embed",
+      "deleted": false
+    },
+    {
+      "id": "rgb_efficientnet_b0_32",
+      "path": "research/datasets/embedding_cache/efficientnet_b0_32",
+      "kind": "rgb_embedding",
+      "command": "python -m research.experiments.exp013_efficientnet.pool",
+      "deleted": false
+    },
+    {
+      "id": "video_r3d_18_16",
+      "path": "research/datasets/embedding_cache/r3d_18_16",
+      "kind": "video_embedding",
+      "command": "python -m research.experiments.exp016_video.extract",
+      "deleted": false
+    },
+    {
+      "id": "surveillance_zero_shot_caches",
+      "path": "research/datasets/embedding_cache",
+      "kind": "external_evaluation_cache",
+      "command": "python -m research.experiments.phase26.zeroshot_surveillance",
+      "note": "Surveillance Fight harici test önbelleği. Silinirse yayımlanmış sıfır-atış sayısı yeniden üretilmeden doğrulanamaz.",
+      "deleted": false
+    },
+    {
+      "id": "vid_efficientnet_b0_16",
+      "path": "research/datasets/embedding_cache/vid_efficientnet_b0_16",
+      "kind": "rgb_embedding",
+      "command": "python -m research.experiments.phase32.train_multi",
+      "note": "Komut eğitim de başlatabilir. Bu aşamada çalıştırılmadı. Önbellek yerinde bırakıldı.",
+      "deleted": false
+    }
+  ]
+}

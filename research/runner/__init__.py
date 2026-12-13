@@ -1,0 +1,1 @@
+"""Ortak CCTV araştırma yürütücüsü."""

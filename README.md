@@ -1,4 +1,102 @@
-# 🎥 Kamera Tabanlı Erken Uyarı ve Video Analiz Sistemi
+# 🎥 Kamera Tabanlı Erken Uyarı ve CCTV Şiddet Tespiti
+
+> Araştırma odağı, gerçek güvenlik kamerası görüntülerinde fiziksel şiddetin sahne düzeyinde tespitidir. Canlı erken uyarı ve olay inceleme çalışma alanı duruyor. Sistem kimlik, suçluluk, niyet veya disiplin sorumluluğu üretmez.
+
+## 🥊 Kavga Analizi uygulaması
+
+Kayıtlı bir videoyu tarar, olası kavga anlarını bulur, her an için kısa klip çıkarır ve kararı kullanıcıya bırakır. Ekranlar React, analiz Python ile yazılmıştır. Yalnızca yerel bilgisayarda çalışır, görüntüyü dışarı göndermez.
+
+### Ekranlar
+
+Ekranlardaki film: Charlie Chaplin, The Champion (1915), kamu malı.
+
+**1. Video seç.** "Dengeli" veya "Hassas" taramayı belirle, **Analizi başlat**. Önceki analizler altta listelenir.
+
+![Video seçme ekranı](docs/images/1_video_sec.jpg)
+
+**2. Taramayı izle.** Görüntü ve şüphe grafiği canlı ilerler. İstersen durdur, sonra kaldığı yerden sürdür.
+
+![Tarama ekranı](docs/images/2_tarama.jpg)
+
+**3. Klipleri incele.** Her klip için **Kavga var**, **Kavga yok** veya **Emin değilim** seç. Kararlar kayıt altına alınır.
+
+![Klip inceleme ekranı](docs/images/3_inceleme.jpg)
+
+**4. Analizi adım adım izle.** Modelin baktığı bölge, verdiği skor ve kararı görünür.
+
+![Adım adım analiz ekranı](docs/images/4_adim_adim.jpg)
+
+### Kurulum ve açılış
+
+Python 3.12 ve Windows ile denendi. NVIDIA ekran kartı önerilir.
+
+```powershell
+git clone -b research/phase-23 https://github.com/atillamrcmk/FIGHT-DETECTION_MON-TOR-NG.git
+cd FIGHT-DETECTION_MON-TOR-NG
+py -3.12 -m venv .venv-research
+.venv-research\Scripts\python.exe -m pip install -r research\long_video\requirements.txt
+```
+
+SlowFast ağırlığı depoda yoktur. [SLOWFAST_8x8_R50.pyth](https://dl.fbaipublicfiles.com/pytorchvideo/model_zoo/kinetics/SLOWFAST_8x8_R50.pyth) dosyası `%USERPROFILE%\.cache\torch\hub\checkpoints` klasörüne konur. Sonra `Kavga Analizi.cmd` dosyasına çift tıklanır. React derlemesi depoda hazırdır, Node gerekmez.
+
+Komut satırı, çıktı dosyaları ve diğer modeller: [kullanım kılavuzu](research/long_video/README_TR.md).
+
+### Ölçülen başarı
+
+Varsayılan model (SlowFast R50, "Dengeli") ayarları dondurulduktan sonra test videolarında bir kez ölçüldü:
+
+| Ölçüm | Sonuç |
+| --- | --- |
+| Bulunan kavga | 4 / 4 (yüzde 95 güven aralığı: 0,51 – 1,00) |
+| Uzun normal kayıtlarda yanlış alarm | 1,83 saatte 36, saat başına 19,6 |
+| Temporal mAP | 0,318 |
+| Hız (RTX 3060 Laptop) | Gerçek zamanın 8,1 katı |
+
+Test yalnızca 4 canlandırma kavgası içerir. Bu sayı genel bir başarı oranı vermez ve sistem **saha kullanımına hazır değildir**. Yanlış alarm yüksektir: merdiven çıkanlar ve kapıdan geçen gruplar da işaretlenebilir. Klip çıkmaması, kavga olmadığının kanıtı değildir. Ayrıntı: [sonuç raporu](research/long_video/RAPOR_TR.md).
+
+Aynı testte denenen modeller:
+
+| Model ("Dengeli") | Bulunan kavga | Saat başına yanlış alarm | Temporal mAP | Hız |
+| --- | --- | --- | --- | --- |
+| SlowFast R50 (varsayılan) | 4 / 4 | 19,6 | 0,318 | 8,1 kat |
+| X3D-M | 4 / 4 | 10,4 | 0,236 | 11,8 kat |
+| VadCLIP | 2 / 4 | 0 | 0,690 | 20,3 kat |
+
+Varsayılan model geliştirme verisinde seçildi ve test sonucuna bakılarak değiştirilmedi. VadCLIP kavgaların yarısını kaçırdı; sıfır yanlış alarmı kameraya bağlı olabilir.
+
+Kısa kliplerde dengeli doğruluk. Her satır farklı bir modeldir ve uzun video başarısını göstermez:
+
+| Veri | Model | Sonuç | Not |
+| --- | --- | --- | --- |
+| Bus Violence (otobüs içi kamera) | SlowFast R50 | yüzde 90,2 | Geliştirme sonucu, bağımsız test değil |
+| AIRTLab (laboratuvar, 70 video) | İskelet özellikleri + HGB | yüzde 74,6 | Kilitli test. Kural tabanlı sürüm: yüzde 59,5 |
+| Surveillance Camera Fight | ResNet18 | yüzde 71,7 | Bu veriyle eğitilmeden, denenenlerin en iyisi |
+
+Yanlış alarmı azaltmak için SlowFast ve VideoMAE V2 özelliklerini birleştiren ikinci sürüm hazırlanıyor. Kodu depodadır; henüz eğitilmedi ve uygulamada kullanılmıyor.
+
+## 📂 Klasör yapısı
+
+| Klasör | İçerik |
+| --- | --- |
+| `research/long_video/` | Kavga Analizi uygulaması: tarama, klip, inceleme ve React arayüzü (`web/`) |
+| `research/` | Deneyler, veri bildirimleri, ayarlar ve sonuçlar |
+| `project/` | Canlı erken uyarı ve olay inceleme uygulaması |
+| `docs/` | Araştırma özeti, protokol ve yol haritası |
+| `archive/` | Kullanılmayan eski deneyler |
+
+## 🔬 Araştırma kayıtları
+
+Araştırma özeti [EXECUTIVE_SUMMARY_TR.md](docs/restructuring/EXECUTIVE_SUMMARY_TR.md), model karşılaştırma kuralları [CCTV_BENCHMARK_PROTOCOL.md](docs/restructuring/CCTV_BENCHMARK_PROTOCOL.md), yol haritası [RESEARCH_ROADMAP.md](docs/restructuring/RESEARCH_ROADMAP.md) dosyasındadır. AIRTLab, Surveillance Camera Fight ve VID kilitli testleri model seçmek için açılmaz. Videolar, önbellekler ve büyük ağırlıklar depoya eklenmez.
+
+Testler:
+
+```powershell
+.venv-research\Scripts\python.exe -m pytest -q
+```
+
+## 📡 Canlı erken uyarı sistemi
+
+Bu bölümden sonrası, canlı kamera için yazılmış ayrı uygulamayı anlatır (`project/`).
 
 > Bilgisayarlı görü ve davranış analizi tekniklerini kullanarak riskli durumların erken fark edilmesini ve operatörün dikkatinin ilgili görüntüye yönlendirilmesini amaçlayan video analiz tabanlı karar destek sistemi.
 

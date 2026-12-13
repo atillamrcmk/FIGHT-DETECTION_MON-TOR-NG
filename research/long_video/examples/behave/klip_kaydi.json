@@ -1,0 +1,27 @@
+{
+  "disclaimer": "Bu liste yetkili personelin incelemesi için sahne düzeyinde öneridir. Listede olay bulunmaması, kayıtta olay yaşanmadığının kanıtı değildir. Kimlik, suçluluk, niyet, ihmal veya disiplin sorumluluğu hakkında sonuç içermez.",
+  "event_id": "ARALIK-0000137000-0000149000",
+  "order": 1,
+  "category": "OLASI_FIZIKSEL_SIDDET",
+  "source_file": "47300-58400.avi",
+  "source_sha256": "ea95afb2d0726e9ecdeb61a7c566ca96ad96307f5c57dcf45a06d6b196adb109",
+  "start_s": 137.0,
+  "end_s": 149.0,
+  "score": 0.993953,
+  "mean_score": 0.848964,
+  "peak_s": 139.5,
+  "start": "00:02:17.000",
+  "end": "00:02:29.000",
+  "duration_s": 12.0,
+  "clip": {
+    "file": "ARALIK-0000137000-0000149000.mp4",
+    "sha256": "dd68cee755b2053ab585443f48d4e50aa2c494c3cbd64fd749f798d8f7f25917",
+    "source_start_s": 134.0,
+    "source_end_s": 152.0,
+    "frames": 451,
+    "codec": "libx264",
+    "audio": false,
+    "note": "Yeniden kodlanmış inceleme kopyasıdır. Asıl kayıt kaynak videodur."
+  },
+  "clip_file": "clips/ARALIK-0000137000-0000149000.mp4"
+}

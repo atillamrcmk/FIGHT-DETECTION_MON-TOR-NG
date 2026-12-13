@@ -1,0 +1,11 @@
+{
+  "task": "validate-dataset",
+  "dataset_id": "vid_blurred",
+  "protocol_path": "research/datasets/splits/vid_development_protocol_v2.json",
+  "development_manifest_path": "research/datasets/manifests/vid_development_v2.jsonl",
+  "benchmark_path": "research/configs/cctv_benchmark.json",
+  "recipes_path": "research/configs/cache_recipes.json",
+  "allow_training": false,
+  "allow_sealed_scoring": false,
+  "evaluation_unit": "short_clip"
+}

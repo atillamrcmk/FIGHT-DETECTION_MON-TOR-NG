@@ -1,0 +1,476 @@
+{
+  "protocol_id": "long_video_benchmark_v1",
+  "created_at": "2026-12-11T14:57:48+00:00",
+  "rules": "Uzun video kıyası: ayrım, geliştirme seçimi ve tek açılışlı test.\n\nSeçim kuralı skorlar görülmeden yazıldı:\n1. Her yöntemin ayarı (başlık, pencere, görünüm, yumuşatma) geliştirme kümesinde\n   ortalama zamansal AP ile seçilir. Bu ölçü eşik içermez.\n2. `dengeli` eşiği tIoU 0.3 düzeyinde olay F1 değerini en büyük yapan eşiktir.\n3. `tarama` eşiği, önerilen süre kaydın en çok yüzde 20'si iken en çok olaya değen eşiktir.\nEşitlikte az yanlış alarm, sonra yüksek eşik tercih edilir. Test bu dosyaya geri dönmez.\n",
+  "review_budget": 0.2,
+  "f1_tiou": 0.3,
+  "skipped_reversed_behave_rows": 1,
+  "notes": {
+    "behave": "Yalnızca markup.txt satırının kapsadığı süre puanlanır. 24300-35200 ve 67210-76800 etiketsiz olduğu için alınmadı.",
+    "caviar": "Olay, grup durumu fighting olan karelerdir. Sahneler canlandırılmıştır.",
+    "meva": "Etiket şemasında kavga yoktur. Normal sayılması bir varsayımdır, insan onayı değildir.",
+    "independence": "BEHAVE geliştirme ve test bölümleri aynı kamera ve oyunculardandır. Test bağımsız saha doğrulaması değildir."
+  },
+  "videos": [
+    {
+      "video_id": "BEHAVE_1-11200",
+      "dataset": "behave",
+      "split": "development",
+      "path": "research/datasets/raw/behave/1-11200.avi",
+      "sha256": "000e23b7b2fde9e211802fd825b9f864c9d7312b20e21fa63962c3c4da67121c",
+      "references": [],
+      "scored": [
+        [
+          0.04,
+          163.92
+        ],
+        [
+          199.64,
+          244.56
+        ],
+        [
+          251.68,
+          255.36
+        ],
+        [
+          266.08,
+          444.52
+        ]
+      ]
+    },
+    {
+      "video_id": "BEHAVE_35450-47160",
+      "dataset": "behave",
+      "split": "development",
+      "path": "research/datasets/raw/behave/35450-47160.avi",
+      "sha256": "2b5e93b7f198a3b56b6ab94638880825a864a601e8cc762195375f48461e5d19",
+      "references": [
+        [
+          257.96,
+          262.0
+        ],
+        [
+          359.88,
+          365.08
+        ],
+        [
+          437.0,
+          446.56
+        ]
+      ],
+      "scored": [
+        [
+          256.68,
+          262.0
+        ],
+        [
+          291.28,
+          293.76
+        ],
+        [
+          357.24,
+          378.92
+        ],
+        [
+          434.24,
+          450.16
+        ]
+      ]
+    },
+    {
+      "video_id": "BEHAVE_11500-17450",
+      "dataset": "behave",
+      "split": "test",
+      "path": "research/datasets/raw/behave/11500-17450.avi",
+      "sha256": "72d063af226511a13fcae3cedf2637b4ceeca0fae5bcddf18406ddd841b386c1",
+      "references": [],
+      "scored": [
+        [
+          5.68,
+          237.08
+        ]
+      ]
+    },
+    {
+      "video_id": "BEHAVE_18000-23700",
+      "dataset": "behave",
+      "split": "test",
+      "path": "research/datasets/raw/behave/18000-23700.avi",
+      "sha256": "dd430f8cc94cbb9abcedf5c3bdb9285ccd61507c5d185fd83f210e6f1ffdb4bc",
+      "references": [],
+      "scored": [
+        [
+          1.88,
+          17.4
+        ],
+        [
+          50.0,
+          66.52
+        ],
+        [
+          86.68,
+          141.56
+        ]
+      ]
+    },
+    {
+      "video_id": "BEHAVE_47300-58400",
+      "dataset": "behave",
+      "split": "test",
+      "path": "research/datasets/raw/behave/47300-58400.avi",
+      "sha256": "ea95afb2d0726e9ecdeb61a7c566ca96ad96307f5c57dcf45a06d6b196adb109",
+      "references": [
+        [
+          137.08,
+          150.04
+        ],
+        [
+          198.72,
+          218.36
+        ],
+        [
+          296.56,
+          308.2
+        ]
+      ],
+      "scored": [
+        [
+          122.36,
+          154.72
+        ],
+        [
+          198.48,
+          225.2
+        ],
+        [
+          295.84,
+          312.48
+        ]
+      ]
+    },
+    {
+      "video_id": "BEHAVE_59800-66750",
+      "dataset": "behave",
+      "split": "test",
+      "path": "research/datasets/raw/behave/59800-66750.avi",
+      "sha256": "a384843a4bae7a1a827b9b32c9523b290bd9328930c204b4e565e67f44a8a55c",
+      "references": [
+        [
+          24.92,
+          35.68
+        ]
+      ],
+      "scored": [
+        [
+          19.56,
+          35.68
+        ]
+      ]
+    },
+    {
+      "video_id": "CAVIAR_Fight_RunAway1",
+      "dataset": "caviar",
+      "split": "development",
+      "path": "research/datasets/raw/caviar/Fight_RunAway1.mpg",
+      "sha256": "b1eb7821318a2443445ee0c6dd6edb4dd9ebe06c110b52dce9252b9117931a55",
+      "references": [
+        [
+          12.76,
+          15.2
+        ]
+      ],
+      "scored": [
+        [
+          0.0,
+          22.26
+        ]
+      ]
+    },
+    {
+      "video_id": "CAVIAR_Fight_RunAway2",
+      "dataset": "caviar",
+      "split": "development",
+      "path": "research/datasets/raw/caviar/Fight_RunAway2.mpg",
+      "sha256": "a85016218359a2b9d771d2f2eabdbecf2d4c5e4b879b0a61bac43522c2aa0ce1",
+      "references": [
+        [
+          11.08,
+          16.24
+        ]
+      ],
+      "scored": [
+        [
+          0.0,
+          22.34
+        ]
+      ]
+    },
+    {
+      "video_id": "CAVIAR_Fight_OneManDown",
+      "dataset": "caviar",
+      "split": "development",
+      "path": "research/datasets/raw/caviar/Fight_OneManDown.mpg",
+      "sha256": "79e5bb85695611ce73246678d87710b582d79767894247118a79dc9790bf0147",
+      "references": [
+        [
+          8.8,
+          14.52
+        ]
+      ],
+      "scored": [
+        [
+          0.0,
+          38.62
+        ]
+      ]
+    },
+    {
+      "video_id": "CAVIAR_Fight_Chase",
+      "dataset": "caviar",
+      "split": "development",
+      "path": "research/datasets/raw/caviar/Fight_Chase.mpg",
+      "sha256": "f8cd06377f1b5e821cf6f397bf8caf0f8173e82f988947fe90a4e33c059f8f4f",
+      "references": [
+        [
+          11.88,
+          14.68
+        ]
+      ],
+      "scored": [
+        [
+          0.0,
+          17.5
+        ]
+      ]
+    },
+    {
+      "video_id": "CAVIAR_Meet_WalkTogether1",
+      "dataset": "caviar",
+      "split": "development",
+      "path": "research/datasets/raw/caviar/Meet_WalkTogether1.mpg",
+      "sha256": "95969a486f39ffd7a9a0365db070aba89062ae78c021ef1afc7cabff5e9a6452",
+      "references": [],
+      "scored": [
+        [
+          0.0,
+          28.58
+        ]
+      ]
+    },
+    {
+      "video_id": "CAVIAR_Meet_WalkTogether2",
+      "dataset": "caviar",
+      "split": "development",
+      "path": "research/datasets/raw/caviar/Meet_WalkTogether2.mpg",
+      "sha256": "e7ac8ccbc4f268b4da68f6a698f5077a3f74a8f69e9f245f7e3b46443f280a91",
+      "references": [],
+      "scored": [
+        [
+          0.0,
+          33.3
+        ]
+      ]
+    },
+    {
+      "video_id": "CAVIAR_Meet_WalkSplit",
+      "dataset": "caviar",
+      "split": "development",
+      "path": "research/datasets/raw/caviar/Meet_WalkSplit.mpg",
+      "sha256": "91a5b5c2a3060a02ebd1ee4264ab78ae7681e02d17d16c2546fcc7751c91805e",
+      "references": [],
+      "scored": [
+        [
+          0.0,
+          25.22
+        ]
+      ]
+    },
+    {
+      "video_id": "CAVIAR_Meet_Crowd",
+      "dataset": "caviar",
+      "split": "development",
+      "path": "research/datasets/raw/caviar/Meet_Crowd.mpg",
+      "sha256": "223f01cdd4c6c31121a93387cb4e39305c2f6f37254d726121f39cac3729689c",
+      "references": [],
+      "scored": [
+        [
+          0.0,
+          19.82
+        ]
+      ]
+    },
+    {
+      "video_id": "CAVIAR_Meet_Split_3rdGuy",
+      "dataset": "caviar",
+      "split": "development",
+      "path": "research/datasets/raw/caviar/Meet_Split_3rdGuy.mpg",
+      "sha256": "5d9780dac601c9b7c76da169cb81bd50ea5257ce1fdc9218ae071ced0ead204f",
+      "references": [],
+      "scored": [
+        [
+          0.0,
+          37.18
+        ]
+      ]
+    },
+    {
+      "video_id": "CAVIAR_Walk1",
+      "dataset": "caviar",
+      "split": "development",
+      "path": "research/datasets/raw/caviar/Walk1.mpg",
+      "sha256": "a5d6dc7d7def01c1bdaeea8ff620195c148b366e1a52589bf4e46f15b6daa0c2",
+      "references": [],
+      "scored": [
+        [
+          0.0,
+          24.74
+        ]
+      ]
+    },
+    {
+      "video_id": "CAVIAR_Walk2",
+      "dataset": "caviar",
+      "split": "development",
+      "path": "research/datasets/raw/caviar/Walk2.mpg",
+      "sha256": "b0096abea4a99c67b78d46e37fc5abae7f510b81ff3712911c3295656d3aa8b8",
+      "references": [],
+      "scored": [
+        [
+          0.0,
+          42.5
+        ]
+      ]
+    },
+    {
+      "video_id": "CAVIAR_Walk3",
+      "dataset": "caviar",
+      "split": "development",
+      "path": "research/datasets/raw/caviar/Walk3.mpg",
+      "sha256": "ff308985f127652527f67675516ca362fd21531c4a24e3fe055fec3fcb78c407",
+      "references": [],
+      "scored": [
+        [
+          0.0,
+          55.46
+        ]
+      ]
+    },
+    {
+      "video_id": "CAVIAR_Browse1",
+      "dataset": "caviar",
+      "split": "development",
+      "path": "research/datasets/raw/caviar/Browse1.mpg",
+      "sha256": "fafff382d83c7f091dc47396dee82159fb88c0d951b649b6f17afc2b0a914380",
+      "references": [],
+      "scored": [
+        [
+          0.0,
+          42.02
+        ]
+      ]
+    },
+    {
+      "video_id": "CAVIAR_Rest_FallOnFloor",
+      "dataset": "caviar",
+      "split": "development",
+      "path": "research/datasets/raw/caviar/Rest_FallOnFloor.mpg",
+      "sha256": "06bc1d99e6766fd755adc215b3b5753f26d099f45c6578eee9c318e5c9637546",
+      "references": [],
+      "scored": [
+        [
+          0.0,
+          40.58
+        ]
+      ]
+    },
+    {
+      "video_id": "CAVIAR_Rest_WiggleOnFloor",
+      "dataset": "caviar",
+      "split": "development",
+      "path": "research/datasets/raw/caviar/Rest_WiggleOnFloor.mpg",
+      "sha256": "fd7183b6bc91555c7f8365b21ea978d0c90cbdecb617c8c23a5a3cd4bc5c984e",
+      "references": [],
+      "scored": [
+        [
+          0.0,
+          52.06
+        ]
+      ]
+    },
+    {
+      "video_id": "CAVIAR_LeftBag",
+      "dataset": "caviar",
+      "split": "development",
+      "path": "research/datasets/raw/caviar/LeftBag.mpg",
+      "sha256": "8f5d1dbf43d58da1bce57ca1b3f9491b8467773cfd66d2846f62f7d38d4a45e7",
+      "references": [],
+      "scored": [
+        [
+          0.0,
+          57.86
+        ]
+      ]
+    },
+    {
+      "video_id": "MEVA_2018-03-07.school.G423",
+      "dataset": "meva",
+      "split": "development",
+      "path": "research/datasets/raw/meva/2018-03-07.school.G423.mkv",
+      "sha256": "15f50fe89eb360ba2c5f7b70e9b4f630dc137abefd9dbab6d5ee3e9ac869ba6c",
+      "references": [],
+      "scored": [
+        [
+          0.0,
+          1800.566
+        ]
+      ],
+      "presumed_normal": true
+    },
+    {
+      "video_id": "MEVA_2018-03-11.school.G419",
+      "dataset": "meva",
+      "split": "test",
+      "path": "research/datasets/raw/meva/2018-03-11.school.G419.mkv",
+      "sha256": "976a51b42a1e2e29ff33eb224be5ec9d0d149e43a1f35647727f6557fe8f4062",
+      "references": [],
+      "scored": [
+        [
+          0.0,
+          3001.033
+        ]
+      ],
+      "presumed_normal": true
+    },
+    {
+      "video_id": "MEVA_2018-03-15.school.G421",
+      "dataset": "meva",
+      "split": "test",
+      "path": "research/datasets/raw/meva/2018-03-15.school.G421.mkv",
+      "sha256": "8df4fd3db0f53b07e1d13414a75f3fa6a2a1174e03ad4c5ec196181323a07eed",
+      "references": [],
+      "scored": [
+        [
+          0.0,
+          1800.433
+        ]
+      ],
+      "presumed_normal": true
+    },
+    {
+      "video_id": "MEVA_2018-03-07.bus.G508",
+      "dataset": "meva",
+      "split": "test",
+      "path": "research/datasets/raw/meva/2018-03-07.bus.G508.mkv",
+      "sha256": "cc01a3bee02c6c2940dc70a22b1b1a6cbfd7551c8a5c6444b437c94af1e3a35d",
+      "references": [],
+      "scored": [
+        [
+          0.0,
+          1800.833
+        ]
+      ],
+      "presumed_normal": true
+    }
+  ],
+  "videos_sha256": "f3fbd68f7449da4329476094bffdae9864d307c7a36c8ff481b9685a6394749f"
+}

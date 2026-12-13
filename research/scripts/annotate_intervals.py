@@ -10,7 +10,7 @@ from tkinter import filedialog, messagebox, ttk
 import cv2
 from PIL import Image, ImageTk
 
-from research.dataset_tools.annotations import AnnotationError, AnnotationRepository
+from research.dataset_tools.annotations import AnnotationError, AnnotationRepository, next_revision
 
 
 class Labeler(tk.Tk):
@@ -65,8 +65,20 @@ class Labeler(tk.Tk):
         ttk.Button(form, text="Seçiliyi yükle", command=self.load_selected).grid(row=3, column=1)
         self.listbox = tk.Listbox(self, height=6)
         self.listbox.pack(fill="x", padx=8, pady=4)
-        self.status = ttk.Label(self, text="Model tahmini gösterilmez. Kayıtlar PENDING başlar.")
+        self.status = ttk.Label(self, text="Model tahmini gösterilmez. Kayıtlar PENDING başlar. Sol/sağ kare, boşluk oynat, [ başlangıç, ] bitiş, Ctrl+S kaydet.")
         self.status.pack(fill="x", padx=8, pady=4)
+        self.bind("<Left>", lambda event: self._shortcut(event, lambda: self.step(-1)))
+        self.bind("<Right>", lambda event: self._shortcut(event, lambda: self.step(1)))
+        self.bind("<space>", lambda event: self._shortcut(event, self.toggle))
+        self.bind("<bracketleft>", lambda event: self._shortcut(event, self.mark_start))
+        self.bind("<bracketright>", lambda event: self._shortcut(event, self.mark_end))
+        self.bind("<Control-s>", lambda _event: self.save())
+
+    def _shortcut(self, event, action) -> str | None:
+        if isinstance(event.widget, (tk.Entry, ttk.Entry, ttk.Combobox)):
+            return None
+        action()
+        return "break"
 
     def open_video(self) -> None:
         path = filedialog.askopenfilename(filetypes=(("Video", "*.mp4 *.avi *.mkv"),))
@@ -137,10 +149,12 @@ class Labeler(tk.Tk):
         try:
             start = int(self.start_ms.get()) if self.start_ms.get().strip() else None
             end = int(self.end_ms.get()) if self.end_ms.get().strip() else None
+            annotation_id = self.annotation_id.get().strip()
+            existing = next((row for row in self.repository.list_rows() if row["annotation_id"] == annotation_id), None)
             self.repository.save(
                 {
                     "sample_id": self.sample_id.get(),
-                    "annotation_id": self.annotation_id.get().strip(),
+                    "annotation_id": annotation_id,
                     "label": self.label.get(),
                     "start_ms": start,
                     "end_ms": end,
@@ -148,6 +162,7 @@ class Labeler(tk.Tk):
                     "annotation_source": "MANUAL",
                     "quality": "UNKNOWN",
                     "notes": self.notes.get(),
+                    "revision": next_revision(existing),
                 }
             )
         except (AnnotationError, ValueError) as exc:

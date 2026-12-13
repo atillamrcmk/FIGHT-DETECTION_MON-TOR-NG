@@ -1,0 +1,137 @@
+{
+  "schema": "long_video_result_v1",
+  "disclaimer": "Bu liste yetkili personelin incelemesi için sahne düzeyinde öneridir. Listede olay bulunmaması, kayıtta olay yaşanmadığının kanıtı değildir. Kimlik, suçluluk, niyet, ihmal veya disiplin sorumluluğu hakkında sonuç içermez.",
+  "generated_at": "2026-12-11T16:07:18+00:00",
+  "source": {
+    "path": "research/datasets/raw/behave/47300-58400.avi",
+    "name": "47300-58400.avi",
+    "sha256": "ea95afb2d0726e9ecdeb61a7c566ca96ad96307f5c57dcf45a06d6b196adb109",
+    "size_bytes": 16655098,
+    "modified_ns": 1797000295526804800,
+    "container": "avi",
+    "codec": "mpeg4",
+    "width": 640,
+    "height": 480,
+    "fps": 25.0,
+    "duration_s": 444.04
+  },
+  "source_unchanged": true,
+  "model": {
+    "model_id": "slowfast_r50",
+    "head_file": "slowfast_r50_busvid.npz",
+    "head_sha256": "a9141787a7f29a0b064216c35c00bdb5cca75d9fdfa67bf9e8fa778dc71a918c"
+  },
+  "config": {
+    "model_id": "slowfast_r50",
+    "window_s": 2.0,
+    "stride_s": 1.0,
+    "scorer": {
+      "type": "linear",
+      "head": "slowfast_r50_busvid.npz",
+      "view": "roi"
+    },
+    "events": {
+      "enter": 0.679178699175393,
+      "exit_ratio": 0.7,
+      "smooth_s": 3.0,
+      "min_duration_s": 2.0,
+      "merge_gap_s": 3.0
+    },
+    "clip_margin_s": 3.0
+  },
+  "video_end_s": 444.08000000000004,
+  "event_count": 3,
+  "suggested_review_s": 30.0,
+  "suggested_review_share": 0.067555,
+  "not_analyzed": [],
+  "corrupt_packets": 0,
+  "timestamp_resets": 0,
+  "resources": {
+    "device": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "extract_seconds": 45.870505400000184,
+    "finalize_seconds": 1.8105599000000439,
+    "speed_x_realtime": 9.681166495279083,
+    "peak_rss_bytes": 1455820800,
+    "peak_vram_bytes": 1150892032
+  },
+  "events": [
+    {
+      "event_id": "ARALIK-0000137000-0000149000",
+      "order": 1,
+      "category": "OLASI_FIZIKSEL_SIDDET",
+      "source_file": "47300-58400.avi",
+      "source_sha256": "ea95afb2d0726e9ecdeb61a7c566ca96ad96307f5c57dcf45a06d6b196adb109",
+      "start_s": 137.0,
+      "end_s": 149.0,
+      "score": 0.993953,
+      "mean_score": 0.848964,
+      "peak_s": 139.5,
+      "start": "00:02:17.000",
+      "end": "00:02:29.000",
+      "duration_s": 12.0,
+      "clip": {
+        "file": "ARALIK-0000137000-0000149000.mp4",
+        "sha256": "dd68cee755b2053ab585443f48d4e50aa2c494c3cbd64fd749f798d8f7f25917",
+        "source_start_s": 134.0,
+        "source_end_s": 152.0,
+        "frames": 451,
+        "codec": "libx264",
+        "audio": false,
+        "note": "Yeniden kodlanmış inceleme kopyasıdır. Asıl kayıt kaynak videodur."
+      },
+      "clip_file": "clips/ARALIK-0000137000-0000149000.mp4"
+    },
+    {
+      "event_id": "ARALIK-0000204000-0000218000",
+      "order": 2,
+      "category": "OLASI_FIZIKSEL_SIDDET",
+      "source_file": "47300-58400.avi",
+      "source_sha256": "ea95afb2d0726e9ecdeb61a7c566ca96ad96307f5c57dcf45a06d6b196adb109",
+      "start_s": 204.0,
+      "end_s": 218.0,
+      "score": 0.964218,
+      "mean_score": 0.81056,
+      "peak_s": 206.5,
+      "start": "00:03:24.000",
+      "end": "00:03:38.000",
+      "duration_s": 14.0,
+      "clip": {
+        "file": "ARALIK-0000204000-0000218000.mp4",
+        "sha256": "e6c95640295d2618096192b2a414f62300fa7480079e8fab31cbac9d6458cf3f",
+        "source_start_s": 201.0,
+        "source_end_s": 221.0,
+        "frames": 501,
+        "codec": "libx264",
+        "audio": false,
+        "note": "Yeniden kodlanmış inceleme kopyasıdır. Asıl kayıt kaynak videodur."
+      },
+      "clip_file": "clips/ARALIK-0000204000-0000218000.mp4"
+    },
+    {
+      "event_id": "ARALIK-0000298000-0000302000",
+      "order": 3,
+      "category": "OLASI_FIZIKSEL_SIDDET",
+      "source_file": "47300-58400.avi",
+      "source_sha256": "ea95afb2d0726e9ecdeb61a7c566ca96ad96307f5c57dcf45a06d6b196adb109",
+      "start_s": 298.0,
+      "end_s": 302.0,
+      "score": 0.92611,
+      "mean_score": 0.77731,
+      "peak_s": 300.5,
+      "start": "00:04:58.000",
+      "end": "00:05:02.000",
+      "duration_s": 4.0,
+      "clip": {
+        "file": "ARALIK-0000298000-0000302000.mp4",
+        "sha256": "cb99548889efc7ee3352ecc247c5fa7341d1fcc8bbe265b4db922b2355d93c8b",
+        "source_start_s": 295.0,
+        "source_end_s": 305.0,
+        "frames": 251,
+        "codec": "libx264",
+        "audio": false,
+        "note": "Yeniden kodlanmış inceleme kopyasıdır. Asıl kayıt kaynak videodur."
+      },
+      "clip_file": "clips/ARALIK-0000298000-0000302000.mp4"
+    }
+  ]
+}
