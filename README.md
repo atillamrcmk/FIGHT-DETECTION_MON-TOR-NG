@@ -31,7 +31,7 @@ Ekranlardaki film: Charlie Chaplin, The Champion (1915), kamu malı.
 Python 3.12 ve Windows ile denendi. NVIDIA ekran kartı önerilir.
 
 ```powershell
-git clone https://github.com/atillamrcmk/FIGHT-DETECTION_MON-TOR-NG.git
+git clone -b research/phase-23 https://github.com/atillamrcmk/FIGHT-DETECTION_MON-TOR-NG.git
 cd FIGHT-DETECTION_MON-TOR-NG
 py -3.12 -m venv .venv-research
 .venv-research\Scripts\python.exe -m pip install -r research\long_video\requirements.txt
