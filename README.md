@@ -6,20 +6,33 @@
 
 Kayıtlı bir videoyu tarar, olası kavga anlarını bulur, her an için kısa klip çıkarır ve kararı kullanıcıya bırakır. Ekranlar React, analiz Python ile yazılmıştır. Yalnızca yerel bilgisayarda çalışır, görüntüyü dışarı göndermez.
 
-![Kavga Analizi sonuç ekranı](docs/images/kavga_analizi.jpg)
+### Ekranlar
 
-*Ekrandaki film: Charlie Chaplin, The Champion (1915), kamu malı.*
+Ekranlardaki film: Charlie Chaplin, The Champion (1915), kamu malı.
 
-1. **Video seç**, "Dengeli" veya "Hassas" taramayı belirle, **Analizi başlat**.
-2. Tarama sırasında görüntüyü ve şüphe grafiğini canlı izle. İstersen durdur, sonra kaldığı yerden sürdür.
-3. Her klip için **Kavga var**, **Kavga yok** veya **Emin değilim** seç. Kararlar kayıt altına alınır.
-4. **Analizi adım adım izle** ile modelin baktığı bölgeyi, verdiği skoru ve kararını gör.
+**1. Video seç.** "Dengeli" veya "Hassas" taramayı belirle, **Analizi başlat**. Önceki analizler altta listelenir.
+
+![Video seçme ekranı](docs/images/1_video_sec.jpg)
+
+**2. Taramayı izle.** Görüntü ve şüphe grafiği canlı ilerler. İstersen durdur, sonra kaldığı yerden sürdür.
+
+![Tarama ekranı](docs/images/2_tarama.jpg)
+
+**3. Klipleri incele.** Her klip için **Kavga var**, **Kavga yok** veya **Emin değilim** seç. Kararlar kayıt altına alınır.
+
+![Klip inceleme ekranı](docs/images/3_inceleme.jpg)
+
+**4. Analizi adım adım izle.** Modelin baktığı bölge, verdiği skor ve kararı görünür.
+
+![Adım adım analiz ekranı](docs/images/4_adim_adim.jpg)
 
 ### Kurulum ve açılış
 
 Python 3.12 ve Windows ile denendi. NVIDIA ekran kartı önerilir.
 
 ```powershell
+git clone https://github.com/atillamrcmk/FIGHT-DETECTION_MON-TOR-NG.git
+cd FIGHT-DETECTION_MON-TOR-NG
 py -3.12 -m venv .venv-research
 .venv-research\Scripts\python.exe -m pip install -r research\long_video\requirements.txt
 ```
@@ -41,7 +54,35 @@ Varsayılan model (SlowFast R50, "Dengeli") ayarları dondurulduktan sonra test 
 
 Test yalnızca 4 canlandırma kavgası içerir. Bu sayı genel bir başarı oranı vermez ve sistem **saha kullanımına hazır değildir**. Yanlış alarm yüksektir: merdiven çıkanlar ve kapıdan geçen gruplar da işaretlenebilir. Klip çıkmaması, kavga olmadığının kanıtı değildir. Ayrıntı: [sonuç raporu](research/long_video/RAPOR_TR.md).
 
+Aynı testte denenen modeller:
+
+| Model ("Dengeli") | Bulunan kavga | Saat başına yanlış alarm | Temporal mAP | Hız |
+| --- | --- | --- | --- | --- |
+| SlowFast R50 (varsayılan) | 4 / 4 | 19,6 | 0,318 | 8,1 kat |
+| X3D-M | 4 / 4 | 10,4 | 0,236 | 11,8 kat |
+| VadCLIP | 2 / 4 | 0 | 0,690 | 20,3 kat |
+
+Varsayılan model geliştirme verisinde seçildi ve test sonucuna bakılarak değiştirilmedi. VadCLIP kavgaların yarısını kaçırdı; sıfır yanlış alarmı kameraya bağlı olabilir.
+
+Kısa kliplerde dengeli doğruluk. Her satır farklı bir modeldir ve uzun video başarısını göstermez:
+
+| Veri | Model | Sonuç | Not |
+| --- | --- | --- | --- |
+| Bus Violence (otobüs içi kamera) | SlowFast R50 | yüzde 90,2 | Geliştirme sonucu, bağımsız test değil |
+| AIRTLab (laboratuvar, 70 video) | İskelet özellikleri + HGB | yüzde 74,6 | Kilitli test. Kural tabanlı sürüm: yüzde 59,5 |
+| Surveillance Camera Fight | ResNet18 | yüzde 71,7 | Bu veriyle eğitilmeden, denenenlerin en iyisi |
+
 Yanlış alarmı azaltmak için SlowFast ve VideoMAE V2 özelliklerini birleştiren ikinci sürüm hazırlanıyor. Kodu depodadır; henüz eğitilmedi ve uygulamada kullanılmıyor.
+
+## 📂 Klasör yapısı
+
+| Klasör | İçerik |
+| --- | --- |
+| `research/long_video/` | Kavga Analizi uygulaması: tarama, klip, inceleme ve React arayüzü (`web/`) |
+| `research/` | Deneyler, veri bildirimleri, ayarlar ve sonuçlar |
+| `project/` | Canlı erken uyarı ve olay inceleme uygulaması |
+| `docs/` | Araştırma özeti, protokol ve yol haritası |
+| `archive/` | Kullanılmayan eski deneyler |
 
 ## 🔬 Araştırma kayıtları
 
